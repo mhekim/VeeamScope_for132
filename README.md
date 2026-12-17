@@ -1,176 +1,135 @@
-# VeeamScope – Veeam Backup & Replication 13.2 (BETA)
-
-> **BETA SOFTWARE – EXPERIMENTAL CODE**
->
-> This version of VeeamScope is intended for evaluation with **Veeam Backup & Replication (VBR) 13.2**.
-> The code is provided as a beta build and has not been declared production-ready. Features, API mappings,
-> reports and collected values may change. Validate all results independently before relying on them.
+# VeeamScope for Veeam Backup & Replication 13.2
 
 ## Overview
 
 VeeamScope is a PowerShell-based backup infrastructure assessment tool. It connects to a Veeam Backup &
-Replication server through the Veeam REST API, collects available configuration and operational information,
-and presents the results in a local web dashboard.
+Replication (VBR) server through the Veeam REST API, collects configuration and operational information, and
+presents the results in a local web dashboard. The dashboard can export a standalone HTML snapshot, a PDF
+health-check report and a PowerPoint report.
 
-The tool is designed to help administrators review backup infrastructure health, configuration, protection
-coverage and selected security/compliance information in a consolidated view.
-
-This repository's earlier VeeamScope release (Rev66) targets VBR 13.1 and REST API `1.3-rev2`.
-The **13.2 beta** is a separate evaluation track intended for VBR 13.2 and its corresponding REST API.
-Do not assume that the 13.1 release and the 13.2 beta are interchangeable.
-
-## Beta status and compatibility
+The tool helps administrators review backup infrastructure health, configuration, protection coverage and
+security and compliance information in one place.
 
 | Item | Details |
 |---|---|
-| Product | Veeam Backup & Replication |
-| Target version | **13.2** |
-| Release status | **BETA / Experimental** |
-| Interface | Veeam REST API over HTTPS |
-| Expected API generation | REST API `1.3-rev3` for VBR 13.2; confirm against the installed build |
+| Product | Veeam Backup & Replication **13.2** (Windows server or Linux appliance) |
+| Interface | Veeam REST API over HTTPS, API version `1.3-rev3` |
 | Script language | PowerShell |
-| Dashboard | Local web interface |
-| Production use | **Not recommended** |
-
-Compatibility with individual VBR 13.2 builds, API response schemas and optional infrastructure components
-must be verified during beta testing. A successful connection does not by itself prove that every collected
-field is accurate.
+| Dashboard | Local web interface (default `http://localhost:8088`) |
+| Exports | HTML snapshot, PDF report, PowerPoint report, log file |
 
 ## Main capabilities
 
-The VeeamScope dashboard is intended to consolidate information available through the REST API, including:
+### Infrastructure
+- Backup server, managed servers, backup proxies (VMware, Hyper-V, general-purpose, CDP) and WAN accelerators
+- Backup repositories, scale-out backup repositories (SOBR), application backup (plug-in) repositories
+- Repository access permissions, immutability and encryption settings
+- Bottleneck indicators for proxies and repositories
 
-- Backup server and infrastructure inventory
-- Backup jobs, job configuration and schedules
-- Job sessions and operational status
-- Backups, restore points and protected workloads
-- Managed servers
-- Backup repositories and scale-out backup repositories
-- Backup proxies
-- WAN accelerators, when configured and exposed by the API
-- Replication information
-- License information
-- Selected security and compliance information
+### Jobs and protection
+- Backup jobs, backup copy jobs, agent jobs and policies, file share and object storage jobs
+- Application plug-in backup policies and jobs: Microsoft SQL Server, Oracle RMAN, SAP HANA, SAP on Oracle, IBM Db2, SAP MaxDB
+- Job configuration (schedule, retention, guest processing, encryption) and session history, with sortable tables
+- Backups, restore points, restore point health and protected workload counts
+- Jobs and repositories grouped by resource tag
 
-The exact pages and fields available may differ in this beta build. Some sections may be incomplete or display
-**Not available** where the API does not expose the required information.
+### Replication and Continuous Data Protection (CDP)
+- Replicas and replica restore points
+- Source and target proxies for VMware replication jobs, Hyper-V replication jobs and CDP policies
+- A dedicated CDP page: CDP policies, CDP proxies (host, state, cache path and configured cache size), CDP replicas,
+  short-term restore intervals, CDP replica restore points, cluster I/O filter status and CDP agent installs
 
-## Safety and design principles
+### Security and compliance
+- Malware detection settings with a plain-language description of each setting; protections that are turned off are shown in red
+- Malware exclusions, trusted extensions, trusted paths and custom suspicious file masks
+- Indicators of compromise (IoC) watch list with a "N of M watched" summary, search and a "show disabled only" filter
+- Authorization (four-eyes) and approval events, shown as counts without user names
+- Multi-factor authentication, encryption indicators, hardening settings and the Security & Compliance Analyzer result
+- Health score and findings with recommendations
 
-The project is intended to follow these principles. Verify the implementation in the beta script before use:
+### Reports
+- PDF and PowerPoint exports cover the same sections as the dashboard, including the malware detection settings,
+  the CDP summary and the replication and CDP proxy table
+- Log export with secrets removed
+
+## Design principles
 
 | Principle | Description |
 |---|---|
-| Read-only collection | Data collection should use read-only API operations. |
-| REST API only | The tool is designed to communicate with VBR through its REST API. |
-| No infrastructure changes | It should not create, modify, start, stop or delete Veeam configuration or jobs. |
-| Credentials | Credentials should be held only for the active session and not written to reports or logs. |
-| Local dashboard | The dashboard is intended to listen on the local computer. |
-| Sensitive data | Exported reports and logs should be reviewed before sharing. |
-
-**Important:** Treat these as design goals, not a security certification. Review the script and test it in a
-non-production environment before connecting it to a production backup server.
+| Read-only collection | Data is collected with REST API GET requests only. |
+| REST API only | The tool does not use SSH or other tools to reach the backup server. |
+| No infrastructure changes | The tool does not create, change, start, stop or delete jobs or configuration. |
+| Credentials | Credentials are held only for the active session and are not written to reports or logs. |
+| Local dashboard | The dashboard listens on the local computer. |
+| Sensitive data | Review exported reports and logs before sharing them. |
 
 ## Requirements
 
 | Component | Requirement |
 |---|---|
-| Veeam server | Veeam Backup & Replication **13.2** |
-| REST API | The API version supplied with the installed VBR 13.2 build; expected generation: `1.3-rev3` |
-| Network | HTTPS access to the VBR REST API, normally TCP port `9419` |
-| PowerShell | Windows PowerShell 5.1 or PowerShell 7, subject to beta script testing |
-| Account | A Veeam account with permissions required for the data being collected |
-| Browser | A modern browser for the local dashboard |
-| Test environment | A lab or non-production VBR 13.2 environment is strongly recommended |
+| Veeam server | Veeam Backup & Replication 13.2 |
+| REST API | `1.3-rev3` (sent in the `x-api-version` header) |
+| Network | HTTPS access to the REST API, normally TCP port `9419` |
+| PowerShell | Windows PowerShell 5.1 or PowerShell 7 |
+| Account | A Veeam account with read access to the data you want to collect |
+| Browser | A current browser for the dashboard and exports |
 
-Some security-related information may require elevated Veeam permissions. Use the least-privileged account that
-provides the required read access, and do not assume that every page is available to a read-only role.
+Some security information needs elevated Veeam permissions. Use the least-privileged account that gives the read
+access you need.
 
 ## How to run
 
-1. Download or clone the repository.
-2. Review the PowerShell script before execution.
-3. Run it from a computer that can reach the VBR server on TCP port `9419`.
-4. Follow the prompts presented by the script to provide the VBR server connection details.
-5. Open the local dashboard URL displayed by the script.
+1. Download or clone the repository and review the script.
+2. Run it from a computer that can reach the VBR server on TCP port `9419`:
 
-Example PowerShell invocation (use the actual beta script filename from the repository):
+   ```powershell
+   .\VeeamScope_rev74.ps1
+   ```
 
-```powershell
-.\VeeamScope_revXX_for_vbr13.2_BETA.ps1
-```
+3. Open the local dashboard URL shown by the script (`http://localhost:8088` by default).
+4. Enter the VBR address, port, user name and password, then select **Connect & Pull Data**.
 
-If the local execution policy prevents the script from running, follow your organisation's PowerShell security
-policy. Do not change the machine-wide execution policy solely to run an unreviewed beta script.
+If the execution policy blocks the script, follow your organisation's PowerShell security policy. Do not change the
+machine-wide policy only to run an unreviewed script.
 
-If the script supports a custom listener port, use the parameter documented in its help or source code. Do not
-assume that parameters from the VBR 13.1 release are unchanged in the 13.2 beta.
+## What the REST API does not provide
 
-## Beta testing guidance
+Some information is not exposed by the REST API, so the dashboard shows "Not available" or a note instead:
 
-When testing, record the following information with each issue:
+- Whether four-eyes authorization is turned on (only the authorization events are available)
+- Live CDP cache usage (only the configured cache size is returned)
+- Tape infrastructure
+- CPU and memory metrics for infrastructure servers
 
-- VBR version and full build number
-- REST API version reported by the VBR server
-- PowerShell version
-- Windows version of the computer running VeeamScope
-- Veeam role assigned to the account
-- The dashboard page or export affected
-- Expected result and actual result
-- Relevant sanitized log output
-
-Test both common and optional configurations where available, including standard repositories, scale-out
-repositories, proxies, WAN accelerators, replication and Linux-based Veeam deployments.
-
-Do not include passwords, authentication tokens, private keys, customer data or other secrets in bug reports.
-
-## Known limitations and beta caveats
-
-- API endpoints, response fields and enum values may differ between VBR 13.1 and 13.2.
-- Some dashboard sections may be incomplete, unavailable or incorrectly mapped.
-- Optional components may not appear when they are not configured or are not exposed by the API.
-- Collected values and report formatting may change between beta revisions.
-- Performance and behaviour in large environments may not yet be fully validated.
-- Results should be cross-checked against the Veeam console and other authoritative sources.
-
-The VBR 13.1 Rev66 release documented limitations for information not exposed by REST API `1.3-rev2`,
-including tape infrastructure, CDP policies, and CPU/memory metrics for infrastructure servers. The 13.2 beta
-must be assessed independently; do not assume those limitations have changed unless verified against the
-13.2 API and implementation.
+Settings for replication, CDP and application plug-in policies are shown from the fields VBR returns for each job.
+Where VBR does not return a field, the dashboard says "Not returned".
 
 ## Troubleshooting
 
 | Symptom | Checks |
 |---|---|
 | Cannot connect to VBR | Confirm the REST API service is running and TCP port `9419` is reachable. |
-| Authentication fails | Check the username, password, account status and assigned Veeam role. |
-| A dashboard section is empty | Confirm the feature is configured and that the account/API exposes the required data. |
-| Values appear incorrect | Compare them with the Veeam console and capture sanitized API/log evidence. |
-| Local dashboard does not open | Check the local listener port and whether another process is using it. |
-| Export fails | Retry with a supported browser and include the sanitized error details in the beta report. |
+| Authentication fails | Check the user name, password, account status and assigned Veeam role. |
+| A section is empty | Confirm the feature is configured and that the account and API expose the data. |
+| A page shows an HTTP error note | Open the note; for example, a vCenter or ESXi host that is powered off causes a 500 error for its inventory. |
+| Values look wrong | Compare them with the Veeam console and keep the log export for the issue report. |
+| Dashboard does not open | Check the local listener port and whether another process is using it. |
+
+When you report an issue, include the VBR build, the REST API version, the PowerShell version, the affected page or
+export, the expected and actual result, and the log export. Do not include passwords, tokens or customer data.
 
 ## Version history
 
-| Version | Target | Status | Notes |
-|---|---|---|---|
-| Rev66 | VBR 13.1 / REST API `1.3-rev2` | Previous release | Repository baseline for the 13.1 release. |
-| 13.2 beta | VBR 13.2 / expected REST API `1.3-rev3` | **BETA** | Experimental compatibility track. Validate API mappings and results against the installed VBR build. |
+| Version | Target | Notes |
+|---|---|---|
+| Rev74 | VBR 13.2 / REST API `1.3-rev3` | Source and target proxies for replication and CDP; resource-tag table; application plug-in jobs; CDP page with policies, proxies, replicas, restore points and intervals; malware detection view; table sorting fix. |
 
 ## Disclaimer
 
-VeeamScope 13.2 beta is provided for testing and evaluation purposes only. It is not an official Veeam product
-and is not supported or endorsed by Veeam Software unless explicitly stated otherwise by the project owner.
-
-The software is provided **as is**, without guarantees that the collected information is complete, accurate or
-suitable for a particular purpose. The user is responsible for reviewing the code, validating results, protecting
-credentials and deciding whether and where to run it.
-
-**Do not use beta output as the sole basis for backup, recovery, security, compliance or production decisions.**
-Always verify important findings independently.
+VeeamScope is not an official Veeam product and is not supported or endorsed by Veeam Software. It is provided
+as is, without guarantees that the collected information is complete or accurate. Review the code, validate
+important findings against the Veeam console and protect your credentials.
 
 ## Project
 
 Repository: https://github.com/mhekim/VeeamScope_for131
-
-For beta feedback, open an issue in the repository and include the environment details and sanitized diagnostic
-information listed in the Beta testing guidance section.
