@@ -6,7 +6,7 @@
     requests to VBR REST API (bypassing CORS and self-signed cert issues).
 
 .USAGE
-    Right-click > Run with PowerShell   (or in PS console: .\VeeamScope_rev74.ps1)
+    Right-click > Run with PowerShell   (or in PS console: .\VeeamScope_rev76.ps1)
     Then open:  http://localhost:8088
 #>
 
@@ -498,7 +498,7 @@ $HTML = @'
       <div class="section-header"><div class="section-title">About VeeamScope</div><div class="section-sub">Tool information, requirements and support</div></div>
       <div class="ab">
         <div class="ab-hero">
-          <div><h1>Veeam<span>Scope</span><span class="ab-ver">Rev74</span></h1>
+          <div><h1>Veeam<span>Scope</span><span class="ab-ver">Rev76</span></h1>
           <p>Health check and reporting for Veeam Backup &amp; Replication. Reads your VBR server, shows a live dashboard, and exports PDF, PowerPoint and offline HTML reports.</p></div>
           <div class="ab-ro">
             <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
@@ -507,8 +507,8 @@ $HTML = @'
         </div>
         <div class="ab-info">
           <div><span class="ab-av">MH</span><div><span class="ab-lbl">Developed by</span><span class="ab-v">Moro Hekim</span></div></div>
-          <div><span class="ab-ic b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><div><span class="ab-lbl">Current version</span><span class="ab-v">Rev74</span></div></div>
-          <div><span class="ab-ic b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><span class="ab-lbl">Release date</span><span class="ab-v">17 December 2026</span></div></div>
+          <div><span class="ab-ic b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><div><span class="ab-lbl">Current version</span><span class="ab-v">Rev76</span></div></div>
+          <div><span class="ab-ic b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><span class="ab-lbl">Release date</span><span class="ab-v">20 December 2026</span></div></div>
           <div><span class="ab-li">in</span><div><span class="ab-lbl">LinkedIn</span><a class="ab-v" href="https://www.linkedin.com/in/moro-hekim-b8664117/" target="_blank" rel="noopener noreferrer">View profile &#8599;</a></div></div>
         </div>
         <div class="ab-g3">
@@ -531,7 +531,7 @@ $HTML = @'
               <div class="ab-ri"><span class="ab-lbl">PDF export</span><div class="ab-rv">Edge or Chrome</div><small>Otherwise the print dialog opens</small></div>
             </div></div>
           <div class="ab-card"><h3><span class="ab-ic b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4l7 8-7 8M13 20h7"/></svg></span>How to run</h3>
-            <ol><li>Run <code>.\VeeamScope_rev74.ps1</code> in PowerShell.</li><li>The dashboard opens at <code>http://localhost:8088</code>.</li><li>Enter server, port, user and password, then <b>Connect &amp; Pull Data</b>.</li></ol>
+            <ol><li>Open PowerShell and allow scripts for this window only: <code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force</code>. It changes nothing permanent and is forgotten when the window closes. It is needed because Windows blocks downloaded .ps1 files by default.</li><li>Run <code>.\VeeamScope_rev76.ps1</code>.</li><li>The dashboard opens at <code>http://localhost:8088</code>.</li><li>Enter server, port, user and password, then <b>Connect &amp; Pull Data</b>.</li></ol>
             <table class="ab-tbl"><tr><th>Parameter</th><th>What it does</th></tr>
               <tr><td><code>-ListenPort 8089</code></td><td>Use another local port if 8088 is busy.</td></tr>
               <tr><td><code>-ApiVersion 1.3-rev3</code></td><td>REST API revision to request (this is the default).</td></tr>
@@ -709,7 +709,7 @@ function fmtBytes(b) {
 }
 // One date format everywhere (same as the reports): 29 Nov 2026 11:52
 const _MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const JOB_TYPE_LABELS = { VSphereBackup: 'VMware Backup', VSphereReplica: 'VMware Replication', HyperVBackup: 'Hyper-V Backup', HyperVReplica: 'Hyper-V Replication', BackupCopy: 'Backup Copy', FileBackup: 'File Share Backup', FileBackupCopy: 'File Share Backup Copy', ObjectStorageBackup: 'Object Storage Backup', WindowsAgentBackup: 'Windows Agent Backup', LinuxAgentBackup: 'Linux Agent Backup', WindowsAgentBackupServerPolicy: 'Windows Agent Policy (Servers)', WindowsAgentBackupWorkstationPolicy: 'Windows Agent Policy (Workstations)', LinuxAgentBackupServerPolicy: 'Linux Agent Policy (Servers)', LinuxAgentBackupWorkstationPolicy: 'Linux Agent Policy (Workstations)', EntraIDTenantBackup: 'Entra ID Backup', EntraIDAuditLogBackup: 'Entra ID Audit Log Backup', NutanixBackup: 'Nutanix AHV Backup', ProxmoxBackup: 'Proxmox VE Backup', SureBackup: 'SureBackup', CloudDirectorBackup: 'Cloud Director Backup', MsSqlBackupPolicy: 'SQL Server Plug-in Policy', OracleRmanBackupPolicy: 'Oracle RMAN Plug-in Policy', SapHanaBackupPolicy: 'SAP HANA Plug-in Policy', OracleRMANBackup: 'Oracle RMAN Plug-in Backup', SapHanaBackintBackup: 'SAP HANA Plug-in Backup', SapOracleBackintBackup: 'SAP on Oracle Plug-in Backup', MSSQLPluginBackup: 'SQL Server Plug-in Backup', DB2PluginBackup: 'IBM Db2 Plug-in Backup', SapMaxDBBackup: 'SAP MaxDB Plug-in Backup', ApplicationBackupCopy: 'Application Backup Copy', VSphereCdpPolicy: 'VMware CDP Policy', WindowsUniversalCdpPolicy: 'Windows CDP Policy', LinuxUniversalCdpPolicy: 'Linux CDP Policy' };
+const JOB_TYPE_LABELS = { VSphereBackup: 'VMware Backup', VSphereReplica: 'VMware Replication', HyperVBackup: 'Hyper-V Backup', HyperVReplica: 'Hyper-V Replication', BackupCopy: 'Backup Copy', FileBackup: 'File Share Backup', FileBackupCopy: 'File Share Backup Copy', ObjectStorageBackup: 'Object Storage Backup', WindowsAgentBackup: 'Windows Agent Backup', LinuxAgentBackup: 'Linux Agent Backup', WindowsAgentBackupServerPolicy: 'Windows Agent Policy (Servers)', WindowsAgentBackupWorkstationPolicy: 'Windows Agent Policy (Workstations)', LinuxAgentBackupServerPolicy: 'Linux Agent Policy (Servers)', LinuxAgentBackupWorkstationPolicy: 'Linux Agent Policy (Workstations)', EntraIDTenantBackup: 'Entra ID Backup', EntraIDAuditLogBackup: 'Entra ID Audit Log Backup', NutanixBackup: 'Nutanix AHV Backup', ProxmoxBackup: 'Proxmox VE Backup', SureBackup: 'SureBackup', CloudDirectorBackup: 'Cloud Director Backup', MsSqlBackupPolicy: 'SQL Server Plug-in Policy', OracleRmanBackupPolicy: 'Oracle RMAN Plug-in Policy', SapHanaBackupPolicy: 'SAP HANA Plug-in Policy', OracleRMANBackup: 'Oracle RMAN Plug-in Backup', SapHanaBackintBackup: 'SAP HANA Plug-in Backup', SapOracleBackintBackup: 'SAP on Oracle Plug-in Backup', MSSQLPluginBackup: 'SQL Server Plug-in Backup', DB2PluginBackup: 'IBM Db2 Plug-in Backup', SapMaxDBBackup: 'SAP MaxDB Plug-in Backup', ApplicationBackupCopy: 'Application Backup Copy', VSphereCdpPolicy: 'VMware CDP Policy', WindowsUniversalCdpPolicy: 'Windows CDP Policy', LinuxUniversalCdpPolicy: 'Linux CDP Policy', NutanixAHVBackupJob: 'Nutanix AHV Backup', ProxmoxBackupJob: 'Proxmox VE Backup', EntraIDTenantBackupCopy: 'Entra ID Backup Copy', CloudBackupAWS: 'Cloud Backup (AWS)', CloudBackupAzure: 'Cloud Backup (Azure)', CloudBackupGoogle: 'Cloud Backup (Google)', StorageSnapshot: 'Storage Snapshot', StorageCopy: 'Storage Copy', SureBackupContentScan: 'SureBackup Content Scan', LegacyBackupCopy: 'Backup Copy (legacy)', UnixAgentBackup: 'Unix Agent Backup', MacAgentBackup: 'Mac Agent Backup', IrisBackup: 'Iris Backup' };
 function jobTypeLabel(t) { const k = String(t || ''); return JOB_TYPE_LABELS[k] || k.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/V Sphere/g, 'VMware').replace(/Hyper V/g, 'Hyper-V') || '—'; }
 const NICE_NAMES = { viproxy: 'VMware backup proxy', hvproxy: 'Hyper-V backup proxy', hvoffhostproxy: 'Hyper-V off-host proxy', generalpurposeproxy: 'General-purpose proxy', vihost: 'VMware host', vc: 'VMware vCenter Server', esx: 'VMware ESXi host', esxi: 'VMware ESXi host', hvserver: 'Hyper-V host', hvcluster: 'Hyper-V cluster', scvmm: 'SCVMM server', windowshost: 'Windows server', linuxhost: 'Linux server', smbserver: 'SMB server', nfsserver: 'NFS server', cloudhost: 'Cloud host', windowsphysical: 'Windows (agent)', linuxphysical: 'Linux (agent)', linuxphysicalppc: 'Linux on Power (agent)', customplatform: 'Custom platform', unstructureddata: 'File / object share', vmware: 'VMware vSphere', hyperv: 'Hyper-V', nutanixahv: 'Nutanix AHV', proxmox: 'Proxmox VE', entraid: 'Microsoft Entra ID', vcd: 'VMware Cloud Director', ahv: 'Nutanix AHV', ec2: 'Amazon EC2', azure: 'Microsoft Azure', gcp: 'Google Cloud' };
 function niceName(v) { const k = String(v ?? '').trim(); if (!k) return '—'; const n = NICE_NAMES[k.toLowerCase()]; if (n) return n; if (/^[A-Z0-9_]+$/.test(k) && k.length > 3) return k.charAt(0) + k.slice(1).toLowerCase(); return k.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').replace(/\bV Sphere\b/g, 'vSphere').replace(/\bHyper V\b/g, 'Hyper-V'); }
@@ -922,7 +922,7 @@ function renderOverview() {
   document.getElementById('overview-body').innerHTML = `${healthBanner}${findingsBox}
     <div class="card-grid">
       <div class="card"><div class="card-label">Unique Jobs</div><div class="card-value">${jobs.length}</div></div>
-      <div class="card"><div class="card-label">Backup Sessions</div><div class="card-value">${backupCount.toLocaleString('en-US')}</div><div class="card-detail">${backupScope}</div></div>
+      <div class="card"><div class="card-label">${SS&&SS.runBased?'Backup Runs':'Backup Sessions'}</div><div class="card-value">${backupCount.toLocaleString('en-US')}</div><div class="card-detail">${backupScope}${SS&&SS.runBased&&SS.retryAttempts?` \u00b7 plus ${Number(SS.retryAttempts).toLocaleString('en-US')} automatic retry attempt(s) in ${Number(SS.retriedRuns||0).toLocaleString('en-US')} run(s), ${Number(SS.recoveredRuns||0).toLocaleString('en-US')} recovered`:''}</div></div>
       <div class="card"><div class="card-label">Successful</div><div class="card-value green">${success.toLocaleString('en-US')}</div><div class="card-detail">${backupScope}</div></div>
       <div class="card"><div class="card-label">Failed</div><div class="card-value ${failed>0?'red':''}">${failed.toLocaleString('en-US')}</div><div class="card-detail">${backupScope}</div></div>
       <div class="card"><div class="card-label">Warning</div><div class="card-value ${warning>0?'orange':''}">${warning.toLocaleString('en-US')}</div><div class="card-detail">${backupScope}</div></div>
@@ -1050,6 +1050,11 @@ function r3NodeText() {
   return b.length ? b.map(([k, v]) => `${k}: ${v ? 'yes' : 'no'}`).join(', ') : 'Not reported';
 }
 function r3LatencyText() { return r3Text(r3Data().storageLatency, y => r3OnOff(y.storageLatencyControlEnabled) + (y.storageLatencyControlEnabled && y.storageLatencyControlOptions ? ` (limit ${y.storageLatencyControlOptions.latencyLimitMs} ms)` : '')); }
+function storagePluginTable() {
+  const l = items(DATA.storagePluginList), e = escapeHtml;
+  if (!Array.isArray(DATA.storagePluginList)) return '';
+  return `<div class="tbl-wrap" style="margin:10px 0"><div class="tbl-title">Storage Plug-ins</div>${l.length ? `<table><thead><tr><th>Plug-in</th><th>Storage type</th><th>Description</th></tr></thead><tbody>${l.map(p => `<tr><td><strong>${e(p.displayName || '')}</strong></td><td>${e(p.storageTypeName || '')}</td><td>${e(p.description || '')}</td></tr>`).join('')}</tbody></table>` : '<div class="job-config-footnote">No storage plug-ins are installed on this VBR server.</div>'}</div>`;
+}
 function r3StorageRows() { const D = r3Data(); return [['Storage plug-ins', r3Total(D.storagePlugins)], ['Storage hosts', r3Total(D.storageHosts)], ['Storage volumes', r3Total(D.storageVolumes)], ['Storage snapshots', r3Total(D.storageSnapshots)]]; }
 function r3InventoryRows() { const D = r3Data(); return [['Agent states', r3Total(D.agentStates)], ['Protected Linux computers', r3Total(D.protectedComputers)], ['Active Directory domains', r3Total(D.adDomains)], ['Active Directory forests', r3Total(D.adForests)]]; }
 function r3DiskRows() {
@@ -1775,6 +1780,7 @@ function renderRepos() {
     ${r3Table('External Repositories', ['Name','Type','Online'], r3List(r3Data().externalRepos?.rows).map(r=>[r.name, niceName(r.type), r3Yn(r.isOnline)]), r3Ok(r3Data().externalRepos)?'None found':'Not reported')}
     ${r3Table('Application Backup (Plug-in) Repositories', ['Name','Type'], r3List(r3Data().appRepos?.rows).map(r=>[r.name, niceName(r.type)]), r3Ok(r3Data().appRepos)?'None found':'Not reported')}
     ${r3Panel('Storage Integration', r3StorageRows())}
+    ${storagePluginTable()}
     <div class="raw-toggle" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'">&#9658; Show raw repositories JSON (repos + states)</div>
     <div class="raw-panel">${safeJson({repos:list.slice(0,20), states:states.slice(0,20), sobrExtentMembership:sobrExtentLookup})}</div>`;
 }
@@ -2820,6 +2826,7 @@ function renderSessionRows(list) {
       <td id="spd-${s.id}" style="font-size:11px">${speed??'—'}</td>
       <td id="bn-${s.id}" style="font-size:11px">${bottleneckBadge(bn)}</td>
       <td><span class="${resultCls(res)}" title="${resultMsg(res)}">${strVal(res)||'—'}</span></td>
+      <td style="font-size:11px">${s.retryInfo&&s.retryInfo.retryNumber>0?'<span class="badge badge-warn" title="Automatic retry of an earlier attempt">Retry '+escapeHtml(s.retryInfo.retryNumber)+(s.retryInfo.isRecheckRetry?' (recheck)':'')+'</span>':'<span style="color:var(--text-dim)">First attempt</span>'}</td>
     </tr>`;
   }).join('');
 }
@@ -3031,7 +3038,7 @@ function renderSessions() {
         </div>
       </div>
       <table>
-        <thead><tr><th>Job Name</th><th>Type</th><th>Platform</th><th>Start</th><th>End</th><th>Duration</th><th>Transferred</th><th>Speed (MB/s)</th><th>Bottleneck</th><th>Result</th></tr></thead>
+        <thead><tr><th>Job Name</th><th>Type</th><th>Platform</th><th>Start</th><th>End</th><th>Duration</th><th>Transferred</th><th>Speed (MB/s)</th><th>Bottleneck</th><th>Result</th><th>Retry</th></tr></thead>
         <tbody id="sess-tbody"></tbody>
       </table>
       <button class="btn-dim" id="sess-more" style="margin:10px 12px 12px;display:none" onclick="sessMore()"></button>
@@ -3148,21 +3155,54 @@ function cdpPolicyList() {
   const extra = items(DATA.jobs).concat(items(DATA.jobTypeSupplement)).filter(x => isCdp(x) && !seen.has(x.id));
   return st.concat(extra);
 }
-function cdpPolicySettings(p) {
-  const e = escapeHtml, c = jobConfigRecord(p) || {};
-  const pick = ps => { const v = configPick(c, ps); return v === undefined || v === null || v === '' ? null : (typeof v === 'object' ? JSON.stringify(v) : String(v)); };
-  const vms = Array.isArray(c.virtualMachines) ? c.virtualMachines : (Array.isArray(c.includes) ? c.includes : []);
-  const names = vms.map(v => v.name || v.inventoryObject?.name || v.hostName || '').filter(Boolean);
+function mailInfo() {
+  const em = DATA.emailSettings && !DATA.emailSettings._error ? DATA.emailSettings : null, go = DATA.generalOptions && !DATA.generalOptions._error ? DATA.generalOptions : null;
+  if (!em && !go) return null;
+  const es = em?.emailSettings || go?.emailSettings || {}, adv = em?.advancedSmtpOptions || go?.emailSettings?.advancedSmtpOptions || {}, nt = go?.notifications || {};
+  const mal = DATA.malwareSettings && !DATA.malwareSettings._error ? (DATA.malwareSettings.notificationSettings || {}) : null;
+  const yn = v => v === true ? 'On' : v === false ? 'Off' : 'Not returned';
+  let daily = es.sendDailyReportsAt ? String(es.sendDailyReportsAt) : ''; const m = daily.match(/T(\d\d:\d\d)/); daily = m ? m[1] : daily;
+  const jobsAny = es.notifyOnSuccess === true || es.notifyOnWarning === true || es.notifyOnFailure === true;
   const rows = [
-    ['RPO', pick(['rpo', 'rpoSettings.rpo', 'schedule.rpo', 'replicationSettings.rpo', 'rpoValue'])],
-    ['Short-term retention', pick(['shortTermRetention', 'retentionPolicy.shortTerm', 'retention.shortTerm', 'shortTermRetentionPolicy'])],
-    ['Long-term retention', pick(['longTermRetention', 'retentionPolicy.longTerm', 'retention.longTerm', 'longTermRetentionPolicy'])],
-    ['Source machines', vms.length ? vms.length + (names.length ? ': ' + names.slice(0, 5).join(', ') + (names.length > 5 ? ' ...' : '') : '') : null],
-    ['Destination', pick(['destination', 'target', 'targetHost', 'destinationHost', 'replicaDestination'])]
-  ].filter(r => r[1]);
-  const flat = []; (function w(x, pre, d) { if (x === null || x === undefined || d > 3) return; if (Array.isArray(x)) { x.slice(0, 4).forEach((v, i) => w(v, pre + '[' + i + ']', d + 1)); } else if (typeof x === 'object') { Object.keys(x).forEach(k => { if (/password|secret|token/i.test(k)) return; w(x[k], pre ? pre + '.' + k : k, d + 1); }); } else flat.push(pre + ': ' + x); })(c, '', 0);
-  return rows.map(r => `<div style="font-size:11px"><span style="color:var(--text-dim)">${e(r[0])}:</span> ${e(r[1])}</div>`).join('') +
-    (flat.length ? `<details style="font-size:11px;margin-top:4px"><summary style="cursor:pointer;color:var(--text-dim)">All returned settings (${flat.length})</summary>${flat.slice(0, 60).map(x => `<div><code>${e(x)}</code></div>`).join('')}</details>` : (rows.length ? '' : '<span style="color:var(--text-dim)">No settings returned</span>'));
+    ['Global e-mail notifications', yn(em?.notificationsEnabled ?? go?.notificationEnabled)],
+    ['SMTP server', (em?.smtpServerName || es.smtpServerName || 'Not set') + (adv.port ? ':' + adv.port : '')],
+    ['TLS / authentication', (adv.SSLEnabled === true ? 'TLS on' : 'TLS off') + ' / ' + (adv.authRequired === true ? 'login required' : 'no login')],
+    ['From / to', (es.from || '\u2014') + ' / ' + (es.to || '\u2014')],
+    ['Daily report', daily ? 'Sent at ' + daily : 'Not returned'],
+    ['AI-powered report', yn(es.aiPoweredReportEnabled)],
+    ['Job e-mail on success', yn(es.notifyOnSuccess)], ['Job e-mail on warning', yn(es.notifyOnWarning)], ['Job e-mail on failure', yn(es.notifyOnFailure)], ['Job e-mail on last retry', yn(es.notifyOnLastRetry)]
+  ];
+  if (mal) rows.push(['Malware events: e-mail / SNMP', yn(mal.sendEmailToRecipients) + ' / ' + yn(mal.sendSNMPNotifications) + (mal.notificationType ? ' (' + String(mal.notificationType).replace(/([a-z])([A-Z])/g, '$1 $2') + ')' : '')]);
+  if (nt.storageSpaceThresholdEnabled !== undefined) rows.push(['Low disk space alerts', yn(nt.storageSpaceThresholdEnabled) + (nt.storageSpaceThreshold ? ' at ' + nt.storageSpaceThreshold + '%' : '')]);
+  if (nt.notifyOnSupportExpiration !== undefined) rows.push(['Support expiry / update alerts', yn(nt.notifyOnSupportExpiration) + ' / ' + yn(nt.notifyOnUpdates)]);
+  return { rows, on: (em?.notificationsEnabled ?? go?.notificationEnabled) === true, jobsAny, hasSmtp: !!(em?.smtpServerName || es.smtpServerName) };
+}
+function cdpNiceUnit(o) {
+  if (!o || typeof o !== 'object') return null;
+  const n = o.period ?? o.value ?? o.count, k = String(o.kind || o.unit || '').toLowerCase();
+  if (n === undefined || n === null) return null;
+  return n + ' ' + (k ? (Number(n) === 1 ? k.replace(/s$/, '') : k) : '');
+}
+// Clean, readable facts about one CDP policy (no raw JSON).
+function cdpPolicyInfo(p) {
+  const c = jobConfigRecord(p) || {}, d = c.destination || {};
+  const nm = x => x && (x.name || x.hostName || x.path) || null;
+  const dest = [['Host', nm(d.host)], ['Datastore', nm(d.datastore)], ['Resource pool', nm(d.resourcePool)], ['Folder', nm(d.folder)]].filter(x => x[1]);
+  const vms = (Array.isArray(c.virtualMachines?.includes) ? c.virtualMachines.includes : (Array.isArray(c.virtualMachines) ? c.virtualMachines : (Array.isArray(c.includes) ? c.includes : []))).map(v => v.name || v.inventoryObject?.name || v.hostName || '').filter(Boolean);
+  const sch = c.schedule || {}, ltr = sch.longTermRetention || {};
+  const rpo = cdpNiceUnit(sch.rpoOptions) || cdpNiceUnit(sch.rpo);
+  const st = cdpNiceUnit(sch.shortTermRetention);
+  const lt = ltr && (ltr.keepIntervalDays !== undefined || ltr.periodHours !== undefined) ? 'keep ' + (ltr.keepIntervalDays ?? '?') + ' day(s), one point every ' + (ltr.periodHours ?? '?') + ' hour(s)' : null;
+  const ps = c.policySettings || {}, px = jobProxyEntries(p), side = x => /guest/i.test(x) ? 'guest' : /source/i.test(x) ? 'source' : /target|destination|replica/i.test(x) ? 'target' : 'other';
+  const by = { source: [], target: [], guest: [], other: [] }; px.forEach(x => by[side(x.path)].push(x.text));
+  const nt = ps.advancedSettings?.notifications || c.advancedSettings?.notifications || {};
+  const notes = []; if (nt.emailNotifications?.isEnabled === true) notes.push('E-mail'); if (nt.sendSNMPNotifications === true) notes.push('SNMP');
+  return { dest, vms, rpo, st, lt, suffix: ps.replicaSuffix || null, by, notes, raw: c };
+}
+function cdpPolicySettings(p) {
+  const e = escapeHtml, i = cdpPolicyInfo(p), c = i.raw;
+  const flat = []; (function w(x, pre, d) { if (x === null || x === undefined || d > 3) return; if (Array.isArray(x)) { x.slice(0, 4).forEach((v, k) => w(v, pre + '[' + k + ']', d + 1)); } else if (typeof x === 'object') { Object.keys(x).forEach(k => { if (/password|secret|token|mappingRules/i.test(k)) return; w(x[k], pre ? pre + '.' + k : k, d + 1); }); } else flat.push(pre + ': ' + x); })(c, '', 0);
+  return flat.length ? `<details style="font-size:11px"><summary style="cursor:pointer;color:var(--text-dim)">All returned settings (${flat.length})</summary>${flat.slice(0, 80).map(x => `<div><code>${e(x)}</code></div>`).join('')}</details>` : '<span style="color:var(--text-dim)">No settings returned</span>';
 }
 function cdpProxyList() { return items(DATA.proxies).filter(p => p && /^CdpProxy$/i.test(String(p.type || ''))); }
 // Resource tags grouped by tag: which jobs and repositories carry each tag.
@@ -3232,16 +3272,15 @@ function renderCdpPanel(reps) {
       <div class="card"><div class="card-label">CDP Replicas</div><div class="card-value">${cdpReps}</div><div class="card-detail">Replicas of type CDP</div></div>
       <div class="card"><div class="card-label">CDP Policies</div><div class="card-value">${pols.length}</div><div class="card-detail">${pols.filter(p => p.status === 'Disabled' || p.isDisabled === true).length} disabled, ${pols.filter(p => /fail|warn/i.test(p.lastResult || '')).length} with a failed or warning last result</div></div>
       <div class="card"><div class="card-label">CDP Proxies</div><div class="card-value">${cprox.length}</div><div class="card-detail">${cprox.filter(p => { const x = r3Find(r3Data().proxyStates, p); return x && (x.isOnline === false || x.isDisabled === true); }).length} offline or disabled</div></div>
-      <div class="card"><div class="card-label">VMware Servers With I/O Filter Data</div><div class="card-value">${flt.length}</div><div class="card-detail">Cluster I/O filter status from VBR</div></div>
+      <div class="card"><div class="card-label">VMware Servers Checked For I/O Filter</div><div class="card-value">${flt.length}</div><div class="card-detail">${flt.filter(x => x.error).length ? flt.filter(x => x.error).length + ' call(s) failed' : 'Cluster I/O filter status from VBR'}</div></div>
       <div class="card"><div class="card-label">Protection Groups Installing CDP Agent</div><div class="card-value">${groups.length}</div><div class="card-detail">Agent protection groups with the CDP agent option on</div></div>
     </div>
-    ${jobProxyTable('CDP policies: source and target proxies', /CdpPolicy$/i)}
-    ${cprox.length ? `<table><thead><tr><th>CDP proxy</th><th>Host</th><th>State</th><th>Cache path</th><th>Cache size (configured)</th><th>Max tasks</th></tr></thead><tbody>${cprox.map(p => { const x = r3Find(r3Data().proxyStates, p) || {}, c = p.cache || {}, sv = p.server || {}; const st = x.isDisabled ? 'Disabled' : x.isOnline === false ? 'Offline' : x.isOnline === true ? 'Online' : '\u2014'; return `<tr><td><strong>${e(p.name || '')}</strong><div style="font-size:11px;color:var(--text-dim)">${e(p.description || '')}</div></td><td>${e(x.hostName || sv.hostName || sv.hostId || '')}${sv.hostTrafficPort ? '<div style="font-size:11px;color:var(--text-dim)">ports ' + e(sv.hostTrafficPort) + ' / ' + e(sv.daemonTrafficPort || '') + '</div>' : ''}</td><td>${e(st)}${x.isOutOfDate ? ' (out of date)' : ''}</td><td>${e(c.path || '\u2014')}</td><td>${e(c.maxSize !== undefined ? c.maxSize + ' ' + (c.sizeUnit || '') : '\u2014')}</td><td>${e(sv.maxTaskCount ?? '')}</td></tr>`; }).join('')}</tbody></table>` : ''}
-    ${pols.length ? `<table><thead><tr><th>CDP policy</th><th>Type</th><th>Status</th><th>Last result</th><th>Last run</th><th>Repository / target</th><th>Machines</th><th>RPO / retention / source</th></tr></thead><tbody>${pols.map(p => `<tr><td><strong>${e(p.name || '')}</strong><div style="font-size:11px;color:var(--text-dim)">${e(p.description || '')}</div></td><td>${e(String(p.type || '').replace(/([a-z])([A-Z])/g, '$1 $2'))}</td><td>${e(p.status || (p.isDisabled ? 'Disabled' : ''))}</td><td>${e(p.lastResult || '')}</td><td>${e(fmtDate(p.lastRun))}</td><td>${e(p.repositoryName || p.targetName || '\u2014')}</td><td>${e(p.objectsCount ?? '')}</td><td>${cdpPolicySettings(p)}</td></tr>`).join('')}</tbody></table>` : ''}
+    ${cprox.length ? `<table><thead><tr><th>CDP proxy</th><th>Host</th><th>State</th><th>Cache path</th><th>Cache size (configured)</th><th>Max tasks</th><th>CDP components on host</th></tr></thead><tbody>${cprox.map(p => { const x = r3Find(r3Data().proxyStates, p) || {}, c = p.cache || {}, sv = p.server || {}; const md = items(DATA.managedDetails).find(m => String(m.id || '').toLowerCase() === String(sv.hostId || '').toLowerCase()) || null; const cdpSvc = md && (md.networkSettings?.components || []).find(k => /cdp/i.test(String(k.name || k.type || k.component || ''))); const us = md ? (md.updatesState === 'OutOfDate' ? '<span style="color:var(--red)">Out of date</span>' : md.updatesState === 'UpToDate' || md.updatesState === 'None' ? 'Up to date' : e(md.updatesState || '\u2014')) : '\u2014'; const st = x.isDisabled ? 'Disabled' : x.isOnline === false ? 'Offline' : x.isOnline === true ? 'Online' : '\u2014'; return `<tr><td><strong>${e(p.name || '')}</strong><div style="font-size:11px;color:var(--text-dim)">${e(p.description || '')}</div></td><td>${e(x.hostName || sv.hostName || sv.hostId || '')}${sv.hostTrafficPort ? '<div style="font-size:11px;color:var(--text-dim)">ports ' + e(sv.hostTrafficPort) + ' / ' + e(sv.daemonTrafficPort || '') + '</div>' : ''}</td><td>${e(st)}${x.isOutOfDate ? ' (out of date)' : ''}</td><td>${e(c.path || '\u2014')}</td><td>${e(c.maxSize !== undefined ? c.maxSize + ' ' + (c.sizeUnit || '') : '\u2014')}</td><td>${e(sv.maxTaskCount ?? '')}</td><td>${us}${md && md.status ? '<div style="font-size:11px;color:var(--text-dim)">Host: ' + e(md.status) + '</div>' : ''}${cdpSvc && cdpSvc.port ? '<div style="font-size:11px;color:var(--text-dim)">CdpSvc port ' + e(cdpSvc.port) + '</div>' : ''}</td></tr>`; }).join('')}</tbody></table><div class="job-config-footnote">VBR REST API 1.3-rev3 does not return a CDP plug-in or component version number. The proxy host update state (VBR component up to date or out of date) is shown instead.</div>` : ''}
+    ${pols.length ? `<div class="tbl-title" style="padding:8px 14px 0">CDP policies</div><table><thead><tr><th>CDP policy</th><th>Status / last result</th><th>Destination</th><th>Source machines</th><th>RPO and retention</th><th>Source proxies</th><th>Target proxies</th><th>Notifications</th></tr></thead><tbody>${pols.map(p => { const i = cdpPolicyInfo(p), nd = '<span style="color:var(--text-dim)">Not returned</span>', pc = a => a.length ? e([...new Set(a)].join('; ')) : nd, ln = (k, v) => v ? `<div style="font-size:12px"><span style="color:var(--text-dim)">${k}:</span> ${e(v)}</div>` : ''; return `<tr><td><strong>${e(p.name || '')}</strong><div style="font-size:11px;color:var(--text-dim)">${e(String(p.type || '').replace(/([a-z])([A-Z])/g, '$1 $2'))}</div>${p.description ? `<div style="font-size:11px;color:var(--text-dim)">${e(p.description)}</div>` : ''}${cdpPolicySettings(p)}</td><td>${e(p.status || (p.isDisabled ? 'Disabled' : ''))}<div style="font-size:11px;color:var(--text-dim)">${e(p.lastResult || 'No result')} ${p.lastRun ? '\u00b7 ' + e(fmtDate(p.lastRun)) : ''}</div></td><td>${i.dest.length ? i.dest.map(x => ln(x[0], x[1])).join('') : e(p.repositoryName || p.targetName || '\u2014')}${ln('Replica suffix', i.suffix)}</td><td>${i.vms.length ? i.vms.length + ' machine(s)<div style="font-size:11px;color:var(--text-dim)">' + e(i.vms.slice(0, 5).join(', ') + (i.vms.length > 5 ? ' ...' : '')) + '</div>' : e(p.objectsCount ?? '\u2014')}</td><td>${ln('RPO', i.rpo)}${ln('Short-term', i.st)}${ln('Long-term', i.lt) || ''}${!i.rpo && !i.st && !i.lt ? '\u2014' : ''}</td><td>${pc(i.by.source)}</td><td>${pc(i.by.target)}${i.by.guest.length ? '<div style="font-size:11px;color:var(--text-dim)">Guest interaction: ' + e([...new Set(i.by.guest)].join('; ')) + '</div>' : ''}</td><td>${i.notes.length ? e(i.notes.join(', ')) : 'None'}</td></tr>`; }).join('')}</tbody></table>` : ''}
     ${cdpList.length ? `<table><thead><tr><th>CDP replica</th><th>Platform</th><th>State</th><th>Restore points</th><th>Size</th><th>Created</th><th>Policy ID</th></tr></thead><tbody>${cdpList.map(r => `<tr><td><strong>${e(r.name || '')}</strong></td><td>${e(r.platformName || '')}</td><td>${e(r.state || '')}</td><td>${e(r.restorePointsCount ?? '')}</td><td>${e(fmtB(r.replicaSizeBytes))}</td><td>${e(r.creationTime || '')}</td><td style="font-size:11px"><code>${e(r.policyUniqueId || '')}</code></td></tr>`).join('')}</tbody></table>` : ''}
     ${ivRows.length ? `<table><thead><tr><th>CDP replica</th><th>Restore interval from</th><th>to</th><th>Restore points in interval</th></tr></thead><tbody>${ivRows.map(i => `<tr><td><strong>${e(i.rep || '')}</strong></td><td>${e(fmtDate(i.from))}</td><td>${e(fmtDate(i.to))}</td><td>${i.n}</td></tr>`).join('')}</tbody></table>` : ivs.length ? `<table><thead><tr><th>CDP replica</th><th>Short-term restore intervals</th></tr></thead><tbody>${ivs.map(x => `<tr><td><strong>${e(x.replicaName || x.replicaId || '')}</strong></td><td>${list(flat(x.intervals))}</td></tr>`).join('')}</tbody></table>` : ''}
     ${rpts.length ? `<table><thead><tr><th>CDP replica</th><th>Restore point time</th><th>State</th><th>Malware</th><th>Consistency</th><th>Health</th></tr></thead><tbody>${rpts.slice(0, 50).map(r => { const rn = (cdpList.find(c => String(c.id || '').toLowerCase() === String(r.replicaId || '').toLowerCase()) || {}).name || r.name || ''; return `<tr><td><strong>${e(rn)}</strong></td><td>${e(fmtDate(r.creationTime))}</td><td>${e(r.state || '')}</td><td>${e(r.malwareStatus || '')}</td><td>${r.isApplicationConsistent === true ? 'Application consistent' : r.isApplicationConsistent === false ? 'Crash consistent' : '\u2014'}</td><td>${r.isCorrupted ? 'Corrupted' : r.isIncomplete ? 'Incomplete' : 'OK'}</td></tr>`; }).join('')}</tbody></table><div class="job-config-footnote">Showing the latest ${Math.min(50, rpts.length)} of ${rpts.length} CDP replica restore points.</div>` : ''}
-    ${flt.length ? `<table><thead><tr><th>VMware server</th><th>CDP I/O filter status</th></tr></thead><tbody>${flt.map(x => `<tr><td><strong>${e(x.serverName || x.serverId || '')}</strong></td><td>${list(flat(x.filters))}</td></tr>`).join('')}</tbody></table>` : ''}
+    ${flt.length ? `<table><thead><tr><th>VMware server</th><th>CDP I/O filter status</th></tr></thead><tbody>${flt.map(x => `<tr><td><strong>${e(x.serverName || x.serverId || '')}</strong></td><td>${x.error ? '<span style="color:var(--text-dim)">API call failed: ' + e(x.error) + '</span>' : (flat(x.filters).length ? list(flat(x.filters)) : '<span style="color:var(--text-dim)">No I/O filter information returned (no cluster with the CDP filter installed)</span>')}</td></tr>`).join('')}</tbody></table>` : ''}
     <div class="job-config-footnote">${cprox.length || pols.length || cdpReps || ivs.length || flt.length || groups.length ? 'CDP is in use or prepared on this server.' : 'No CDP replicas, I/O filter data or CDP agent installs were returned, so CDP does not appear to be in use.'} The VBR REST API (1.3-rev3) CDP policies come from the Jobs API (job types VSphereCdpPolicy, WindowsUniversalCdpPolicy, LinuxUniversalCdpPolicy) and CDP proxies from the Proxies API (type CdpProxy).</div></div>`;
 }
 function renderCdpPage() {
@@ -3249,8 +3288,10 @@ function renderCdpPage() {
   const reps = safeItems('replicas');
   el.innerHTML = errNote('replicas') + renderCdpPanel(reps);
 }
+function isCdpReplica(r){ return r && (String(r.type||'').toUpperCase()==='CDP' || /cdp/i.test(String(r.cdpReplicaType||'')) || cdpIdSet().has(String(r.id||'').toLowerCase())); }
+function cdpIdSet(){ return new Set(items(DATA.cdpReplicas).map(r=>String(r.id||'').toLowerCase())); }
 function renderReplication() {
-  const reps=safeItems('replicas'), points=safeItems('replicaPoints');
+  const cdpIds=cdpIdSet(), reps=safeItems('replicas').filter(r=>!isCdpReplica(r)), points=safeItems('replicaPoints').filter(p=>!cdpIds.has(String(p.replicaId||'').toLowerCase()));
   const byReplica={};
   points.forEach(p=>{(byReplica[p.replicaId] ||= []).push(p);});
   Object.values(byReplica).forEach(a=>a.sort((x,y)=>new Date(y.creationTime||0)-new Date(x.creationTime||0)));
@@ -3276,9 +3317,9 @@ function renderReplication() {
         <div class="job-config-item"><span>VMware replication</span><strong>${reps.some(r=>String(r.platformName||'').toLowerCase().includes('vmware'))?'Detected':'No VMware replicas detected'}</strong></div>
         <div class="job-config-item"><span>Hyper-V to Hyper-V replication</span><strong>${hypervReplicas.length?`${hypervReplicas.length} job(s) detected`:'No Hyper-V replication jobs detected in the available VBR job inventory'}</strong></div>
         <div class="job-config-item"><span>Proxmox to Proxmox replication</span><strong>${proxmoxReplicas.length?`${proxmoxReplicas.length} job(s) detected`:'No Proxmox replication jobs detected in the available VBR job inventory'}</strong></div>
-        <div class="job-config-item"><span>Continuous Data Protection (CDP)</span><strong>${cdpData?`${cdpData} CDP item(s) returned`:'None returned by VBR'}</strong></div>
+        <div class="job-config-item"><span>Continuous Data Protection (CDP)</span><strong>${cdpData?'Shown on the CDP page':'None returned by VBR'}</strong></div>
       </div>
-      <div class="job-config-footnote">VBR reports VMware replica jobs here. Hyper-V replica jobs are not reported by the REST endpoints used. CDP policies come from the Jobs API and CDP proxies from the Proxies API.</div>
+      <div class="job-config-footnote">VBR reports VMware replica jobs here. Hyper-V replica jobs are not reported by the REST endpoints used. CDP replicas are not listed here; see the CDP page.</div>
     </div>
     <div class="tbl-wrap"><div class="tbl-title">Replicas and Latest Recovery Points — click ▶ for job and point details</div>
     <table><thead><tr><th style="width:24px" data-nosort></th><th>Replica</th><th>Platform</th><th>State</th><th>Job</th><th>Latest Point</th><th>Age</th><th>Point State</th><th>Malware</th></tr></thead><tbody>
@@ -3334,11 +3375,11 @@ function renderConfigSecurity() {
       <div class="tbl-wrap"><div class="tbl-title">Credential Inventory (counts only)</div><table><thead><tr><th>Kind</th><th>Credential type</th><th style="text-align:right">Count</th></tr></thead><tbody>${(()=>{const g={};credRows.forEach(c=>{const k=c._kind+'|'+(c.type||c.credentialsType||'Standard');g[k]=(g[k]||0)+1;});const r=Object.entries(g).sort((x,y)=>y[1]-x[1]);return r.length?r.map(([k,n])=>{const [kind,t]=k.split('|');return `<tr><td>${escapeHtml(kind)}</td><td>${escapeHtml(reportHuman(t))}</td><td style="text-align:right">${n}</td></tr>`}).join('')+`<tr><td colspan="2" style="color:var(--text-dim)">Account names are never shown.</td><td style="text-align:right;font-weight:700">${credRows.length}</td></tr>`:'<tr><td colspan="3">No credential records returned</td></tr>'})()}</tbody></table></div>
     </div>
     <div class="overview-grid">
-      <div class="tbl-wrap"><div class="tbl-title">VBR Users, Groups &amp; Assigned Roles (counts only)</div><table><thead><tr><th>Assigned role</th><th>Type</th><th style="text-align:right">Accounts</th><th style="text-align:right">Service accounts</th><th style="text-align:right">MFA on</th></tr></thead><tbody>${(()=>{const g={};safeItems('securityUsers').forEach(u=>{const roles=Array.isArray(u.roles)?u.roles.map(r=>r.name).filter(Boolean):[];const role=u.role||u.roleName||u.assignedRole||roles.join(', ')||'Not assigned';const k=role+'|'+(u.type||'—');const e=g[k]=g[k]||{n:0,svc:0,mfa:0,mfaKnown:0};e.n++;if(u.isServiceAccount===true)e.svc++;if(u.mfaEnabled!==undefined&&u.mfaEnabled!==null){e.mfaKnown++;if(u.mfaEnabled===true)e.mfa++;}});const r=Object.entries(g);return r.length?r.map(([k,e])=>{const [role,t]=k.split('|');return `<tr><td>${escapeHtml(role)}</td><td>${escapeHtml(t==='—'?t:niceName(t))}</td><td style="text-align:right">${e.n}</td><td style="text-align:right">${e.svc}</td><td style="text-align:right;color:${e.mfaKnown&&e.mfa<e.n?'var(--red)':'inherit'}">${e.mfaKnown?e.mfa+' of '+e.n:'—'}</td></tr>`}).join('')+'<tr><td colspan="5" style="color:var(--text-dim)">User and group names are never shown.</td></tr>':'<tr><td colspan="5">No user or group records returned</td></tr>'})()}</tbody></table></div>
+      <div class="tbl-wrap"><div class="tbl-title">VBR Users and Groups</div><table><thead><tr><th>Name</th><th>Type</th><th>Role</th><th>MFA</th><th>Service account</th></tr></thead><tbody>${(()=>{const us=safeItems('securityUsers');const rl=u=>Array.isArray(u.roles)?u.roles.map(r=>r.name).filter(Boolean).join(', '):(u.role||u.roleName||u.assignedRole||'');const rows=us.slice().sort((x,y)=>String(x.name||'').localeCompare(String(y.name||'')));const mfa=u=>u.mfaEnabled===true?'<span class="badge badge-success">Enabled</span>':u.mfaEnabled===false?'<span class="badge badge-error">Not enabled</span>':'<span style="color:var(--text-dim)">Not returned</span>';return rows.length?rows.map(u=>`<tr><td><strong>${escapeHtml(u.name||u.id||'')}</strong></td><td>${escapeHtml(/group/i.test(u.type||'')?'Group':/user/i.test(u.type||'')?'User':niceName(u.type||'\u2014'))}</td><td>${rl(u)?escapeHtml(rl(u)):'<span style="color:var(--text-dim)">Not assigned</span>'}</td><td>${/group/i.test(u.type||'')&&u.mfaEnabled===undefined?'<span style="color:var(--text-dim)">n/a (group)</span>':mfa(u)}</td><td>${u.isServiceAccount===true?'Yes':u.isServiceAccount===false?'No':'\u2014'}</td></tr>`).join('')+(us.some(u=>/security administrator/i.test(rl(u)))?'':'<tr><td colspan="5" style="color:var(--text-dim)">No user or group holds the Security Administrator role.</td></tr>'):'<tr><td colspan="5">No user or group records returned</td></tr>'})()}</tbody></table></div>
       <div class="tbl-wrap"><div class="tbl-title">Global Security Settings</div><div style="padding:12px">${(()=>{const sec=DATA.securitySettings||{};const value=sec.mfaEnabled;return `<div class="kv-row"><span class="kv-key">MFA Enabled</span><span class="kv-val">${value===true?'<span style="color:var(--green)">Yes</span>':value===false?'<span style="color:var(--red)">No</span>':sec._error?'API error: '+escapeHtml(sec._error):'Not returned by API'}</span></div>`})()}${r3Has()?[['Roles', r3RoleText()],['Host authentication', r3HostAuthText()]].map(([k,v])=>kv(k,escapeHtml(v))).join(''):''}</div></div>
     </div>
     <div class="overview-grid">
-      <div class="tbl-wrap"><div class="tbl-title">General VBR Options</div><div style="padding:12px">${kv('Notifications enabled',gen.notificationEnabled??gen.notificationsEnabled)}${kv('Email notifications',email.notificationsEnabled)}${kv('SMTP server',email.smtpServerName||email.mailServer)}${kv('Notify on success',email.emailSettings?.notifyOnSuccess)}${kv('Notify on warning',email.emailSettings?.notifyOnWarning)}${kv('Notify on failure',email.emailSettings?.notifyOnFailure)}${kv('Storage threshold notifications',notif.storageSpaceThresholdEnabled)}${kv('Datastore threshold notifications',notif.datastoreSpaceThresholdEnabled)}</div></div>
+      <div class="tbl-wrap"><div class="tbl-title">E-mail Notifications (daily report, job results, malware)</div><div style="padding:12px">${(()=>{const mi=mailInfo();if(!mi)return '<span style="color:var(--text-dim)">Not returned by API</span>';return mi.rows.map(r=>kv(r[0],escapeHtml(String(r[1])))).join('')+(mi.on&&!mi.jobsAny?'<div class="job-config-footnote" style="color:var(--orange)">E-mail is enabled globally, but no job result (success, warning or failure) triggers an e-mail. Only the daily report is sent.</div>':'')})()}${kv('Notifications enabled',gen.notificationEnabled??gen.notificationsEnabled)}</div></div>
       <div class="tbl-wrap"><div class="tbl-title">Event Forwarding</div><div style="padding:12px">${kv('Syslog configured',!!forward.syslogServer)}${kv('SNMP servers',Array.isArray(forward.SNMPServers)?forward.SNMPServers.length:'—')}${kv('Syslog event filters',Array.isArray(forward.syslogEventFiltering)?forward.syslogEventFiltering.length:'—')}${r3Has()?kv('Software appliance syslog',escapeHtml(r3SyslogText())):''}</div></div>
     </div>
     ${r3Has()?r3Cards('Monitoring &amp; Storage Settings', r3SettingCards()):''}
@@ -3767,7 +3808,7 @@ function exportRawApiData() {
     };
     const payload = {
       exportType: 'VeeamScope Logs (VBR REST API data)',
-      version: 'Rev74',
+      version: 'Rev76',
       exportedAtUtc: new Date().toISOString(),
       server: reportServerName(),
       endpointCount: keys.length,
@@ -3793,7 +3834,7 @@ function exportRawApiData() {
     const safeServer = String(payload.server).replace(/[^a-z0-9_-]+/gi, '_') || 'VBR_Server';
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
     a.href = url;
-    a.download = `VeeamScope_${safeServer}_Logs_Rev74_${stamp}.txt`;
+    a.download = `VeeamScope_${safeServer}_Logs_Rev76_${stamp}.txt`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -3894,7 +3935,7 @@ function exportFullDashboard() {
     // Add offline/export metadata.
     const meta = clone.ownerDocument.createElement('meta');
     meta.name = 'veeamscope-export';
-    meta.content = 'VeeamScope Rev74 standalone dashboard snapshot';
+    meta.content = 'VeeamScope Rev76 standalone dashboard snapshot';
     clone.querySelector('head').appendChild(meta);
     const exportStyle = clone.ownerDocument.createElement('style');
     exportStyle.textContent = `
@@ -3981,7 +4022,7 @@ function buildHealthModel(details = {}) {
   const cb = DATA.configBackup && !DATA.configBackup._error ? DATA.configBackup : {};
   const sessions = L(DATA.sessions), jobs = derivedJobs(), repos = L(DATA.repos), sobr = L(DATA.sobr), sobrDetails = L(DATA.sobrDetails);
   const proxies = L(DATA.proxies), wan = L(DATA.wanAccelerators), managed = L(DATA.managed), objects = L(DATA.backupObjects);
-  const backups = L(DATA.backups), points = L(DATA.restorePoints), replicas = L(DATA.replicas), malware = L(DATA.malware);
+  const backups = L(DATA.backups), points = L(DATA.restorePoints), replicas = L(DATA.replicas).filter(r => !isCdpReplica(r)), malware = L(DATA.malware);
   const bp = L(DATA.securityAnalyzer), users = L(DATA.securityUsers), exclusions = L(DATA.globalExclusions);
   const credCount = L(DATA.credentials).length + L(DATA.cloudCredentials).length;
   const cert = DATA.serverCertificate && !DATA.serverCertificate._error ? DATA.serverCertificate : null;
@@ -4010,7 +4051,8 @@ function buildHealthModel(details = {}) {
     L(SS.daily).forEach(d => { dayTotals[d.date] = { ok: +d.ok || 0, warn: +d.warn || 0, fail: +d.fail || 0 }; });
     chartStart = new Date(today); chartStart.setDate(chartStart.getDate() - 29);
     sessWindow = `Last 30 days (${reportDate(chartStart)} – ${reportDate(today)})`;
-    sessNote = `Backup session statistics cover all ${sessCount.toLocaleString('en-US')} data-protection sessions of the last 30 days${SS.truncated ? ' (capped at 20,000 — the oldest days may be incomplete)' : ''}. System tasks (rescans, retention, configuration resynchronisation) are excluded.`;
+    sessNote = `Backup session statistics cover all ${sessCount.toLocaleString('en-US')} data-protection ${SS.runBased ? 'runs' : 'sessions'} of the last 30 days${SS.truncated ? ' (capped at 20,000 — the oldest days may be incomplete)' : ''}. System tasks (rescans, retention, configuration resynchronisation) are excluded.`;
+    if (SS.runBased) sessNote += ` A run is one scheduled execution of a job: automatic retries of the same run are counted once, with the result of the last attempt (${(+SS.retryAttempts||0).toLocaleString('en-US')} retry attempt(s) in ${(+SS.retriedRuns||0).toLocaleString('en-US')} run(s), ${(+SS.recoveredRuns||0).toLocaleString('en-US')} of them recovered; ${(+SS.attemptCount||0).toLocaleString('en-US')} sessions in total).`;
   } else {
     const count = r => protSessions.filter(s => lc(sessResult(s)) === r).length;
     sOk = count('success'); sWarn = count('warning'); sFail = count('failed'); sessCount = protSessions.length;
@@ -4265,7 +4307,7 @@ function buildHealthModel(details = {}) {
     if (deletedFailing.length) chk(false, 'Low', 'Sessions', 'Deleted jobs had failures', `${deletedFailing.length} job(s) no longer in the job list failed before they were removed: ${deletedFailing.slice(0, 3).map(e => `${e.name} (${e.fail} of ${e.total} failed, last run ${reportDate(e.last)})`).join('; ')}${deletedFailing.length > 3 ? ` +${deletedFailing.length - 3} more` : ''}`, 'Confirm these jobs were removed on purpose and that the workloads they protected are covered by another job. Their old backups may still use repository space.');
   }
   if (jobRows.length) chk(!jobsWarn.length, 'Medium', 'Jobs', 'Jobs without warnings', jobsWarn.length ? `${jobsWarn.length} job(s) last finished with Warning: ${names(jobsWarn)}` : 'No job has a Warning last result', 'Review the session logs for these jobs; warnings often hide skipped objects or failed guest processing.');
-  if (sDone) chk(successRate >= 95, successRate < 85 ? 'High' : 'Medium', 'Sessions', 'Backup session success rate ≥ 95%', `${successRate}% of ${sDone.toLocaleString('en-US')} completed backup sessions succeeded (${sWarn} warning, ${sFail} failed)`, 'Work through the recurring warnings and failures shown in the Backup Session History section.');
+  if (sDone) chk(successRate >= 95, successRate < 85 ? 'High' : 'Medium', 'Sessions', 'Backup session success rate ≥ 95%', `${successRate}% of ${sDone.toLocaleString('en-US')} completed backup ${(DATA.sessionSummary && DATA.sessionSummary.runBased) ? 'runs (retries counted once)' : 'sessions'} succeeded (${sWarn} warning, ${sFail} failed)`, 'Work through the recurring warnings and failures shown in the Backup Session History section.');
   let malRecentN = 0;
   {
     const malTime = e => { const t = e.detectionTimeUtc || e.detectionTime || e.creationTime; const d = t ? new Date(t) : null; return d && !isNaN(d) ? d : null; };
@@ -4363,6 +4405,15 @@ function buildHealthModel(details = {}) {
       chk(ok, 'Medium', 'Monitoring', 'Email notifications configured', ok ? `Email notifications are on (SMTP server set; failure${es.notifyOnWarning !== false ? ' and warning' : ''} alerts enabled)` : on !== true ? 'Global email notifications are turned off' : !smtp ? 'No SMTP server is configured' : !es.to ? 'No recipient address is configured' : 'Alerts on failure are turned off', 'Configure email notifications (Main menu → General Options → E-mail Settings) with failure and warning alerts, so failed jobs are noticed the same day.');
     }
   }
+  { const mi = mailInfo();
+    if (mi && mi.on && mi.hasSmtp) chk(mi.jobsAny, 'Medium', 'Monitoring', 'Job result e-mails are sent', mi.jobsAny ? 'E-mail is sent for at least one job result type' : 'Global e-mail is on, but e-mail on success, warning and failure are all off, so nobody is told when a backup fails', 'Turn on e-mail for failure and warning in General Options, E-mail Settings.');
+  }
+  { const lr = DATA.securityLastRun && !DATA.securityLastRun._error ? DATA.securityLastRun : null, t = lr && (lr.endTime || lr.creationTime), age = t ? (Date.now() - new Date(t).getTime()) / 86400000 : null;
+    if (age !== null && isFinite(age)) chk(age <= 3, 'Medium', 'Security', 'Security & Compliance Analyzer ran recently', age <= 3 ? 'The last analyzer run was ' + Math.floor(age) + ' day(s) ago' : 'The last analyzer run was ' + Math.floor(age) + ' days ago (' + fmtDate(t) + '). The results shown may be out of date.', 'Run the analyzer now and check that the daily schedule is enabled (Security & Compliance Analyzer, Schedule).');
+  }
+  { const ag = items(DATA.agentEntities).filter(a => /upgrade/i.test(String(a.agentStatus || '')));
+    if (items(DATA.agentEntities).length) chk(!ag.length, 'Low', 'Agents', 'Veeam Agents need no upgrade', ag.length ? ag.length + ' agent(s) require an upgrade: ' + ag.slice(0, 4).map(a => a.name).join(', ') : 'No agent reports an upgrade requirement', 'Upgrade the agent on those computers from the protection group or the Inventory view.');
+  }
   // ── VBR 13 high availability (shown only as a plus when configured) ──
   {
     const I = haClusterInfo(DATA.haCluster);
@@ -4404,8 +4455,8 @@ function buildHealthModel(details = {}) {
       { type: 'kv', title: 'Configuration backup & license', rows: [['Configuration backup', cfgEnabled === null ? tone('Not reported', 'muted') : tone(cfgEnabled ? 'Enabled' : 'Disabled', cfgEnabled ? 'good' : 'bad')], ['Encryption', yesNo(cfgEnabled ? cfgEnc : null)], ['Last successful run', fdt(cfgLast)], ['Licensed to', reportText(lic.licensedTo || lic.company)], ['Instances used', isNaN(instUsed) ? '—' : `${instUsed} of ${isNaN(instLic) ? '—' : instLic}${instPct !== null ? ` (${instPct}%)` : ''}`], ['Expiration date', exp ? reportDate(exp) : '—']] }
     ] });
   const secBlocks = [
-    { type: 'table', title: 'Users, groups & roles (counts only, names are not shown)', columns: [{ h: 'Role', w: 3.5 }, { h: 'Type', w: 2.2 }, { h: 'Accounts', w: 1.3, a: 'r' }, { h: 'MFA on', w: 1.5, a: 'r' }],
-      rows: Object.values(users.reduce((g, u) => { const k = (userRole(u) || 'Not assigned') + '|' + reportHuman(u.type); const e = g[k] = g[k] || { role: userRole(u) || 'Not assigned', type: reportHuman(u.type), n: 0, mfa: 0, known: 0 }; e.n++; if (u.mfaEnabled === true || u.mfaEnabled === false) { e.known++; if (u.mfaEnabled) e.mfa++; } return g; }, {})).map(e => [e.role, e.type, e.n, e.known ? tone(`${e.mfa} of ${e.n}`, e.mfa < e.n ? 'bad' : 'good') : tone('—', 'muted')]),
+    { type: 'table', title: 'VBR users and groups', columns: [{ h: 'Name', w: 4 }, { h: 'Type', w: 1.4 }, { h: 'Role', w: 3 }, { h: 'MFA', w: 1.6 }, { h: 'Service account', w: 1.6 }],
+      rows: users.slice().sort((x, y) => String(x.name || '').localeCompare(String(y.name || ''))).map(u => [u.name || u.id || '', /group/i.test(u.type || '') ? 'Group' : 'User', userRole(u) || 'Not assigned', u.mfaEnabled === true ? tone('Enabled', 'good') : u.mfaEnabled === false ? tone('Not enabled', 'bad') : tone('\u2014', 'muted'), u.isServiceAccount === true ? 'Yes' : u.isServiceAccount === false ? 'No' : '\u2014']),
       empty: 'No user or group records returned' }
   ];
   if (bp.length) secBlocks.push({ type: 'table', deckLimit: 8, title: 'Security & Compliance Analyzer — items needing action', columns: [{ h: 'Status', w: 1.2 }, { h: 'Best practice', w: 5 }, { h: 'Note', w: 3 }],
@@ -4438,6 +4489,7 @@ function buildHealthModel(details = {}) {
     if (ext.length) infraBlocks.push({ type: 'table', title: 'External repositories', columns: [{ h: 'Name', w: 4 }, { h: 'Type', w: 3 }, { h: 'Online', w: 1.2 }], rows: ext.map(r => [r.name, reportHuman(r.type), r3Yn(r.isOnline)]) });
     if (app.length) infraBlocks.push({ type: 'table', title: 'Application backup (plug-in) repositories', columns: [{ h: 'Name', w: 5 }, { h: 'Type', w: 3 }], rows: app.map(r => [r.name, reportHuman(r.type)]) });
     infraBlocks.push({ type: 'kv', title: 'Storage integration', rows: r3StorageRows() });
+    if (Array.isArray(DATA.storagePluginList) && DATA.storagePluginList.length) infraBlocks.push({ type: 'table', title: 'Storage plug-ins', columns: [{ h: 'Plug-in', w: 3 }, { h: 'Storage type', w: 3 }, { h: 'Description', w: 5 }], rows: DATA.storagePluginList.map(p => [p.displayName || '', p.storageTypeName || '', p.description || '']) });
   }
   sections.push({ id: 'infrastructure', title: 'Infrastructure & Capacity', tiles: [
       { label: 'Repositories', value: String(repoRows.length) },
@@ -4537,24 +4589,30 @@ function buildHealthModel(details = {}) {
         ['Trusted extensions / trusted paths / custom masks', (fm2.trustedExtensions || []).length + ' / ' + (fm2.trustedPaths || []).length + ' / ' + (fm2.suspiciousObjects || []).length],
         ['IoC watch list', ioc2 ? ioc2.filter(x => /^active$/i.test(x.status || '')).length + ' of ' + ioc2.length + ' watched' : 'Not reported']] });
     } }
-  { const cdpX = cdpProxyList().length, cdpP = cdpPolicyList().length, cdpN = items(DATA.cdpReplicas).length, cdpF = items(DATA.cdpIoFilters).length, cdpG = items(DATA.agentProtectionGroups).filter(g => g && g.options && g.options.installCDPAgent === true).length;
-    const rs = sections.find(x => x.id === 'replication');
-    { const pj = [...items(DATA.jobStates), ...items(DATA.jobs), ...items(DATA.jobTypeSupplement), ...items(DATA.jobDetails)].filter((j, i, a) => /Replica|CdpPolicy$/i.test(String(j.type || '')) && a.findIndex(y => String(y.id || y.name) === String(j.id || j.name)) === i);
-      if (pj.length) { const sd = p => /guest/i.test(p) ? 3 : /source/i.test(p) ? 0 : /target|destination|replica/i.test(p) ? 1 : 2;
-        const rowsP = pj.map(j => { const by = [[], [], [], []]; jobProxyEntries(j).forEach(x => by[sd(x.path)].push(x.text)); const f = a => a.length ? [...new Set(a)].join('; ') : 'Not returned'; return [j.name || '', jobTypeLabel(j.type), f(by[0]), f(by[1]), f(by[2].concat(by[3]))]; });
-        const sec = sections.find(x => x.id === 'replication') || sections[sections.push({ id: 'replication', title: 'Replication', tiles: [], blocks: [] }) - 1];
-        sec.blocks.push({ type: 'table', title: 'Replication and CDP jobs: source and target proxies', columns: [{ h: 'Job', w: 3 }, { h: 'Type', w: 3 }, { h: 'Source proxies', w: 3 }, { h: 'Target proxies', w: 3 }, { h: 'Other proxies', w: 3 }], rows: rowsP }); } }
-    if (rs || cdpP) (rs || sections[sections.push({ id: 'replication', title: 'Replication', tiles: [], blocks: [] }) - 1]).blocks.push({ type: 'kv', title: 'Continuous Data Protection (CDP)', rows: [['CDP policies (jobs)', cdpP], ['CDP replicas', cdpN], ['CDP replica restore points', items(DATA.replicaPoints).filter(r => items(DATA.cdpReplicas).some(c => String(c.id || '').toLowerCase() === String(r.replicaId || '').toLowerCase())).length], ['VMware servers with I/O filter data', cdpF], ['Protection groups installing the CDP agent', cdpG], ['CDP proxies', cdpX]] }); }
+  { const cdpPols = cdpPolicyList(), cdpPx = cdpProxyList(), cdpRep = items(DATA.cdpReplicas), cdpFl = items(DATA.cdpIoFilters), cdpG = items(DATA.agentProtectionGroups).filter(g => g && g.options && g.options.installCDPAgent === true).length;
+    const nd = 'Not returned', uniq = a => a.length ? [...new Set(a)].join('; ') : nd;
+    const sidx = p => /guest/i.test(p) ? 2 : /source/i.test(p) ? 0 : /target|destination|replica/i.test(p) ? 1 : 3;
+    const pj = [...items(DATA.jobStates), ...items(DATA.jobs), ...items(DATA.jobTypeSupplement), ...items(DATA.jobDetails)].filter((j, i, a) => /Replica/i.test(String(j.type || '')) && a.findIndex(y => String(y.id || y.name) === String(j.id || j.name)) === i);
+    if (pj.length) { const rowsP = pj.map(j => { const by = [[], [], [], []]; jobProxyEntries(j).forEach(x => by[sidx(x.path)].push(x.text)); return [j.name || '', jobTypeLabel(j.type), uniq(by[0]), uniq(by[1]), uniq(by[2].concat(by[3]))]; });
+      const sec = sections.find(x => x.id === 'replication') || sections[sections.push({ id: 'replication', title: 'Replication', tiles: [], blocks: [] }) - 1];
+      sec.blocks.push({ type: 'table', title: 'Replication jobs: source and target proxies', columns: [{ h: 'Job', w: 3 }, { h: 'Type', w: 2.4 }, { h: 'Source proxies', w: 3 }, { h: 'Target proxies', w: 3 }, { h: 'Other proxies', w: 2.4 }], rows: rowsP }); }
+    if (cdpPols.length || cdpPx.length || cdpRep.length || cdpG) {
+      const cs = { id: 'cdp', title: 'Continuous Data Protection (CDP)', tiles: [{ label: 'CDP policies', value: String(cdpPols.length) }, { label: 'CDP proxies', value: String(cdpPx.length) }, { label: 'CDP replicas', value: String(cdpRep.length) }], blocks: [] };
+      if (cdpPols.length) cs.blocks.push({ type: 'table', title: 'CDP policies', columns: [{ h: 'Policy', w: 2.4 }, { h: 'Last result', w: 1.6 }, { h: 'Destination', w: 3.2 }, { h: 'Machines', w: 1.8 }, { h: 'RPO / retention', w: 3 }, { h: 'Source proxies', w: 2.4 }, { h: 'Target proxies', w: 2.4 }], rows: cdpPols.map(p => { const i = cdpPolicyInfo(p), by = i.by; return [p.name || '', (p.lastResult || 'No result') + (p.status && /disabled/i.test(p.status) ? ' (disabled)' : ''), i.dest.length ? i.dest.map(x => x[0] + ': ' + x[1]).join(', ') : '\u2014', i.vms.length ? i.vms.length + ': ' + i.vms.slice(0, 4).join(', ') : String(p.objectsCount ?? '\u2014'), ['RPO ' + (i.rpo || '\u2014'), 'short-term ' + (i.st || '\u2014'), i.lt ? 'long-term ' + i.lt : ''].filter(Boolean).join(', '), uniq(by.source), uniq(by.target)]; }) });
+      if (cdpPx.length) cs.blocks.push({ type: 'table', title: 'CDP proxies', columns: [{ h: 'Proxy', w: 2.6 }, { h: 'State', w: 1.6 }, { h: 'Cache path', w: 2.6 }, { h: 'Cache size', w: 1.6 }, { h: 'Components', w: 2 }], rows: cdpPx.map(p => { const x = r3Find(r3Data().proxyStates, p) || {}, c = p.cache || {}, sv = p.server || {}; const md = items(DATA.managedDetails).find(m => String(m.id || '').toLowerCase() === String(sv.hostId || '').toLowerCase()); return [p.name || '', x.isDisabled ? 'Disabled' : x.isOnline === false ? 'Offline' : x.isOnline === true ? 'Online' : '\u2014', c.path || '\u2014', c.maxSize !== undefined ? c.maxSize + ' ' + (c.sizeUnit || '') : '\u2014', md ? (md.updatesState === 'OutOfDate' ? 'Out of date' : 'Up to date') : '\u2014']; }) });
+      cs.blocks.push({ type: 'kv', title: 'CDP summary', rows: [['CDP replicas', cdpRep.length], ['CDP replica restore points', items(DATA.replicaPoints).filter(r => cdpRep.some(c => String(c.id || '').toLowerCase() === String(r.replicaId || '').toLowerCase())).length], ['VMware servers checked for the I/O filter', cdpFl.length + (cdpFl.some(x => x.error) ? ' (' + cdpFl.filter(x => x.error).length + ' call(s) failed)' : '')], ['Protection groups installing the CDP agent', cdpG], ['CDP plug-in version', 'Not returned by the VBR REST API (proxy component update state is shown instead)']] });
+      sections.push(cs); } }
 
+  { const mi = mailInfo(); if (mi) { const sec = sections.find(x => x.id === 'security'); if (sec) sec.blocks.push({ type: 'kv', title: 'E-mail notifications', rows: mi.rows }); } }
 
   const coverage = ['Source: Veeam Backup & Replication REST API' + (DATA._apiVersion ? ` (revision ${DATA._apiVersion})` : '') + '. Read-only; no agents, scripts or database queries.',
     'Values the API does not return are shown as "Not reported" and are never estimated. Agent "Backup found" matches discovered computer names against backed-up objects.',
     'Tape infrastructure is not collected by this report. ',
-    'Credential names, user names, passwords and secrets are never included in this report.',
+    'Passwords, tokens and secrets are never included. VBR user and group names appear in the users table.',
     sessNote];
 
   return {
-    meta: { server, version: si.buildVersion || si.buildNumber || '—', os: si.platform || si.osType || '—', generated: reportDateTime(new Date()), tool: 'VeeamScope Rev74', customer: String(details.customer || '').trim(), preparedBy: String(details.preparedBy || '').trim(), logo: details.logo || null, edition: reportText(lic.edition) },
+    meta: { server, version: si.buildVersion || si.buildNumber || '—', os: si.platform || si.osType || '—', generated: reportDateTime(new Date()), tool: 'VeeamScope Rev76', customer: String(details.customer || '').trim(), preparedBy: String(details.preparedBy || '').trim(), logo: details.logo || null, edition: reportText(lic.edition) },
     overall, healthScore, scoreTone, biggestRisk, sevCount: { High: sevCount('High'), Medium: sevCount('Medium'), Low: sevCount('Low') },
     kpis: [
       { label: 'Backup success rate', value: successRate === null ? '—' : successRate + '%', sub: `${sDone.toLocaleString('en-US')} completed sessions, 30 days`, tone: successRate === null ? undefined : successRate >= 95 ? 'good' : successRate >= 85 ? 'warn' : 'bad' },
@@ -5379,6 +5437,9 @@ function Get-VbrRev3Data {
     $d.externalRepos = Get-VbrNamedRows @a -Path '/api/v1/backupInfrastructure/externalRepositories/states' -Keep 'name', 'type', 'isOnline'
     $d.appRepos      = Get-VbrNamedRows @a -Path '/api/v1/backupInfrastructure/applicationBackupRepositories' -Keep 'name', 'type'
     $d.storagePlugins   = Get-VbrCounts @a -Path '/api/v1/storageInfrastructure/plugins'
+    # Keep the plug-in list itself (display name, storage type, description), not only the count.
+    $plList = Get-VbrList @a -Path '/api/v1/storageInfrastructure/plugins'
+    if ($plList.ok) { $d.storagePluginList = @($plList.rows | ForEach-Object { [ordered]@{ id = $_.id; displayName = $_.displayName; storageTypeName = $_.storageTypeName; description = $_.description } }) }
     $d.storageHosts     = Get-VbrCounts @a -Path '/api/v1/storageInfrastructure/hosts'
     $d.storageVolumes   = Get-VbrCounts @a -Path '/api/v1/storageInfrastructure/volumes'
     $d.storageSnapshots = Get-VbrCounts @a -Path '/api/v1/storageInfrastructure/snapshots'
@@ -5634,6 +5695,7 @@ while ($listener.IsListening) {
             $sumMax = 20000; $sumPage = 1000
             $daily = @{}; $perJob = @{}; $problems = New-Object System.Collections.ArrayList
             $bkList = New-Object System.Collections.ArrayList
+            $runRows = New-Object System.Collections.ArrayList
             $sumCount = 0; $sumOk = 0; $sumWarn = 0; $sumFail = 0; $sumOther = 0
             $oldestSeen = $null; $newestSeen = $null; $sumMode = 'server-filtered'; $sumError = $null
             $toDate = {
@@ -5675,6 +5737,11 @@ while ($listener.IsListening) {
                             default     { $sumOther++ }
                         }
                         if ($t -and ($null -eq $e.last -or $t -gt $e.last)) { $e.last = $t; $e.lastResult = $res; $e.lastDur = $dur }
+                        # Retry tracking: every attempt of a run shares originalSessionId; retryInfo.retryNumber is 0/absent for the first attempt.
+                        $oid = if ($s.PSObject.Properties['originalSessionId'] -and $s.originalSessionId) { [string]$s.originalSessionId } else { [string]$s.id }
+                        $rn = 0
+                        if ($s.PSObject.Properties['retryInfo'] -and $s.retryInfo -and $null -ne $s.retryInfo.retryNumber) { try { $rn = [int]$s.retryInfo.retryNumber } catch { $rn = 0 } }
+                        [void]$runRows.Add([pscustomobject]@{ o = $oid; n = $rn; t = $t; res = $res; jk = $jk })
                         if ($res -match '^(Warning|Failed)$' -and $problems.Count -lt 100) {
                             [void]$problems.Add([ordered]@{ id = [string]$s.id; name = [string]$s.name; sessionType = $stype; creationTime = $s.creationTime; endTime = $s.endTime; result = @{ result = $res; message = [string]$s.result.message } })
                         }
@@ -5684,19 +5751,50 @@ while ($listener.IsListening) {
                 } while ($rows.Count -eq $sumPage -and $skip -lt $sumMax)
                 if ($pagesOk) { if ($attempt -eq 2) { $sumMode = 'client-filtered' }; break }
                 Write-Host "  [..] Session type filter not accepted ($sumError) - retrying without it" -ForegroundColor DarkGray
-                $daily = @{}; $perJob = @{}; $problems.Clear(); $bkList.Clear(); $sumCount = 0; $sumOk = 0; $sumWarn = 0; $sumFail = 0; $sumOther = 0; $oldestSeen = $null; $newestSeen = $null
+                $daily = @{}; $perJob = @{}; $problems.Clear(); $bkList.Clear(); $runRows.Clear(); $sumCount = 0; $sumOk = 0; $sumWarn = 0; $sumFail = 0; $sumOther = 0; $oldestSeen = $null; $newestSeen = $null
+            }
+            # Collapse retry attempts into runs: a run is the original session plus its retries and counts once,
+            # with the result of its last attempt. Without this every failed attempt of a retried job counts as a separate failure.
+            $attemptCount = $sumCount; $attemptFailed = $sumFail
+            $runCount = 0; $retryAttempts = 0; $retriedRuns = 0; $recoveredRuns = 0
+            if ($pagesOk -and $runRows.Count -gt 0) {
+                $rOk = 0; $rWarn = 0; $rFail = 0; $rOther = 0; $runDaily = @{}; $runJob = @{}
+                foreach ($grp in ($runRows | Group-Object -Property o)) {
+                    $att = @($grp.Group | Sort-Object -Property @{ Expression = { $_.n } }, @{ Expression = { $_.t } })
+                    $fin = $att[$att.Count - 1]
+                    $runCount++
+                    if ($att.Count -gt 1) { $retriedRuns++; $retryAttempts += ($att.Count - 1); if ($fin.res -match '^(Success|Warning)$') { $recoveredRuns++ } }
+                    $kind = switch -Regex ([string]$fin.res) { '^Success$' { 'ok' } '^Warning$' { 'warn' } '^Failed$' { 'fail' } default { 'other' } }
+                    switch ($kind) { 'ok' { $rOk++ } 'warn' { $rWarn++ } 'fail' { $rFail++ } default { $rOther++ } }
+                    if ($fin.t) {
+                        $dk2 = $fin.t.ToLocalTime().ToString('yyyy-MM-dd', [Globalization.CultureInfo]::InvariantCulture)
+                        if (-not $runDaily.ContainsKey($dk2)) { $runDaily[$dk2] = @{ ok = 0; warn = 0; fail = 0 } }
+                        if ($kind -ne 'other') { $runDaily[$dk2][$kind]++ }
+                    }
+                    if (-not $runJob.ContainsKey($fin.jk)) { $runJob[$fin.jk] = @{ total = 0; ok = 0; warn = 0; fail = 0; retries = 0; last = $null; lastResult = $null } }
+                    $rj = $runJob[$fin.jk]; $rj.total++; $rj.retries += ($att.Count - 1)
+                    if ($kind -ne 'other') { $rj[$kind]++ }
+                    if ($fin.t -and ($null -eq $rj.last -or $fin.t -gt $rj.last)) { $rj.last = $fin.t; $rj.lastResult = $fin.res }
+                }
+                $sumCount = $runCount; $sumOk = $rOk; $sumWarn = $rWarn; $sumFail = $rFail; $sumOther = $rOther
+                $daily = $runDaily
+                foreach ($k in @($perJob.Keys)) {
+                    $pe = $perJob[$k]; $pe.attempts = $pe.total; $pe.retries = 0
+                    if ($runJob.ContainsKey($k)) { $rj = $runJob[$k]; $pe.total = $rj.total; $pe.ok = $rj.ok; $pe.warn = $rj.warn; $pe.fail = $rj.fail; $pe.retries = $rj.retries; if ($rj.last) { $pe.last = $rj.last; $pe.lastResult = $rj.lastResult } }
+                }
             }
             if ($pagesOk) {
-                Write-Host "  [OK] Backup sessions (last 30 days): $sumCount ($sumOk success, $sumWarn warning, $sumFail failed)" -ForegroundColor Green
+                Write-Host "  [OK] Backup runs (last 30 days): $sumCount ($sumOk success, $sumWarn warning, $sumFail failed; $retryAttempts retry attempt(s) in $retriedRuns run(s), $attemptCount sessions)" -ForegroundColor Green
                 $result['sessionSummary'] = [ordered]@{
                     mode = $sumMode
                     sinceUtc = $sumSinceUtc.ToString('o')
                     truncated = ($skip -ge $sumMax)
                     count = $sumCount; success = $sumOk; warning = $sumWarn; failed = $sumFail; other = $sumOther
+                    runBased = ($runCount -gt 0); attemptCount = $attemptCount; attemptFailed = $attemptFailed; retryAttempts = $retryAttempts; retriedRuns = $retriedRuns; recoveredRuns = $recoveredRuns
                     oldestUtc = if ($oldestSeen) { $oldestSeen.ToString('o') } else { $null }
                     newestUtc = if ($newestSeen) { $newestSeen.ToString('o') } else { $null }
                     daily = @($daily.GetEnumerator() | Sort-Object Name | ForEach-Object { [ordered]@{ date = $_.Name; ok = $_.Value.ok; warn = $_.Value.warn; fail = $_.Value.fail } })
-                    perJob = @($perJob.Values | ForEach-Object { [ordered]@{ name = $_.name; type = $_.type; total = $_.total; ok = $_.ok; warn = $_.warn; fail = $_.fail; last = if ($_.last) { $_.last.ToString('o') } else { $null }; lastResult = $_.lastResult; avgDur = if ($_.durN -gt 0) { [math]::Round($_.durSum / $_.durN) } else { $null }; runs = $_.durN; lastDur = if ($null -ne $_.lastDur) { [math]::Round($_.lastDur) } else { $null } } })
+                    perJob = @($perJob.Values | ForEach-Object { [ordered]@{ name = $_.name; type = $_.type; total = $_.total; attempts = $_.attempts; retries = $_.retries; ok = $_.ok; warn = $_.warn; fail = $_.fail; last = if ($_.last) { $_.last.ToString('o') } else { $null }; lastResult = $_.lastResult; avgDur = if ($_.durN -gt 0) { [math]::Round($_.durSum / $_.durN) } else { $null }; runs = $_.durN; lastDur = if ($null -ne $_.lastDur) { [math]::Round($_.lastDur) } else { $null } } })
                     problems = @($problems)
                 }
                 # Sessions page: show the newest 500 backup sessions instead of the newest 500 sessions of all
@@ -5982,15 +6080,17 @@ while ($listener.IsListening) {
             # Supplement job discovery for platform/job types that may not be
             # included consistently in the unfiltered collection response.
             # Both requests use documented /api/v1/jobs typeFilter values.
-            $jobTypeSupplement = @()
-            foreach ($jobType in @('ProxmoxBackupJob','IrisBackup','VSphereCdpPolicy','WindowsUniversalCdpPolicy','LinuxUniversalCdpPolicy','MsSqlBackupPolicy','OracleRmanBackupPolicy','SapHanaBackupPolicy','OracleRMANBackup','SapHanaBackintBackup','SapOracleBackintBackup','MSSQLPluginBackup','DB2PluginBackup','SapMaxDBBackup','ApplicationBackupCopy')) {
+            $jobTypeSupplement = @(); $jobTypeRejected = @()
+            foreach ($jobType in @('ProxmoxBackupJob','IrisBackup','VSphereCdpPolicy','WindowsUniversalCdpPolicy','LinuxUniversalCdpPolicy','MsSqlBackupPolicy','OracleRmanBackupPolicy','SapHanaBackupPolicy','OracleRMANBackup','SapHanaBackintBackup','SapOracleBackintBackup','MSSQLPluginBackup','DB2PluginBackup','SapMaxDBBackup','ApplicationBackupCopy','VSphereBackup','VSphereReplica','HyperVBackup','CloudDirectorBackup','EntraIDTenantBackup','EntraIDAuditLogBackup','EntraIDTenantBackupCopy','NutanixAHVBackupJob','ObjectStorageBackup','FileBackup','FileBackupCopy','CloudBackupAWS','CloudBackupAzure','CloudBackupGoogle','WindowsAgentBackup','LinuxAgentBackup','WindowsAgentBackupServerPolicy','WindowsAgentBackupWorkstationPolicy','LinuxAgentBackupServerPolicy','LinuxAgentBackupWorkstationPolicy','StorageSnapshot','StorageCopy','SureBackupContentScan')) {
                 $supplement = Invoke-VbrApi -BaseUrl $baseUrl -Token $token `
                     -Path ("/api/v1/jobs?typeFilter={0}&limit=200" -f $jobType)
-                if ($supplement -and -not ($supplement -is [hashtable] -and $supplement.ContainsKey('_error'))) {
+                if ($supplement -is [hashtable] -and $supplement.ContainsKey('_error')) {
+                    $jobTypeRejected += ('{0}: {1}' -f $jobType, $supplement['_error'])
+                } elseif ($supplement) {
                     $jobTypeSupplement += @($supplement.data)
                 }
             }
-            $result['jobTypeSupplement'] = @{ data = @($jobTypeSupplement) }
+            $result['jobTypeSupplement'] = @{ data = @($jobTypeSupplement); rejectedTypes = @($jobTypeRejected) }
 
             # Fetch details for jobs from both the primary and supplemental lists.
             $allJobRecords = @($result['jobInventory'].data) + @($jobTypeSupplement)
@@ -6063,8 +6163,12 @@ while ($listener.IsListening) {
                 if ($server.id -and ([string]$server.type -match 'vCenter|ViHost|VMware')) {
                     $fp = '/api/v1/backupInfrastructure/managedServers/{0}/clusters/ioFilters' -f [Uri]::EscapeDataString([string]$server.id)
                     $fv = Invoke-VbrApi -BaseUrl $baseUrl -Token $token -Path $fp
-                    if ($fv -and -not ($fv -is [hashtable] -and $fv.ContainsKey('_error'))) {
+                    if ($fv -is [hashtable] -and $fv.ContainsKey('_error')) {
+                        $cdpFilters += @{ serverId = $server.id; serverName = $server.name; error = [string]$fv['_error'] }
+                    } elseif ($fv) {
                         $cdpFilters += @{ serverId = $server.id; serverName = $server.name; filters = $fv }
+                    } else {
+                        $cdpFilters += @{ serverId = $server.id; serverName = $server.name; filters = @() }
                     }
                 }
             }
