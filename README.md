@@ -83,13 +83,16 @@ access you need.
 2. Run it from a computer that can reach the VBR server on TCP port `9419`:
 
    ```powershell
-   .\VeeamScope_rev74.ps1
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
+   .\VeeamScope_rev76.ps1
    ```
+
+   The first line allows scripts to run in the current PowerShell window only. It changes nothing permanent and is forgotten when you close the window. It is needed because Windows blocks downloaded `.ps1` files by default.
 
 3. Open the local dashboard URL shown by the script (`http://localhost:8088` by default).
 4. Enter the VBR address, port, user name and password, then select **Connect & Pull Data**.
 
-If the execution policy blocks the script, follow your organisation's PowerShell security policy. Do not change the
+If you prefer not to bypass the policy for the window, review the script and sign it or unblock it with `Unblock-File` according to your organisation's PowerShell policy.
 machine-wide policy only to run an unreviewed script.
 
 ## What the REST API does not provide
@@ -122,6 +125,8 @@ export, the expected and actual result, and the log export. Do not include passw
 
 | Version | Target | Notes |
 |---|---|---|
+| Rev76 | VBR 13.2 / REST API `1.3-rev3` | Storage plug-in list (name, type, description); job-type safety net extended to the common backup, agent, cloud, Entra ID and storage job types, with rejected types recorded in the log. |
+| Rev75 | VBR 13.2 / REST API `1.3-rev3` | CDP shown only on the CDP page with a clean destination, source and target proxy columns and proxy component state; full VBR user list with role and MFA; e-mail notification panel; automatic retries counted once per run with a Retry column; new findings (job e-mails off, stale analyzer run, agents needing upgrade); execution-policy instructions. |
 | Rev74 | VBR 13.2 / REST API `1.3-rev3` | Source and target proxies for replication and CDP; resource-tag table; application plug-in jobs; CDP page with policies, proxies, replicas, restore points and intervals; malware detection view; table sorting fix. |
 
 ## Disclaimer
