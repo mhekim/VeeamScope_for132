@@ -6,7 +6,7 @@
     requests to VBR REST API (bypassing CORS and self-signed cert issues).
 
 .USAGE
-    Right-click > Run with PowerShell   (or in PS console: .\VeeamScope_rev76.ps1)
+    Right-click > Run with PowerShell   (or in PS console: .\VeeamScope_rev77.ps1)
     Then open:  http://localhost:8088
 #>
 
@@ -498,7 +498,7 @@ $HTML = @'
       <div class="section-header"><div class="section-title">About VeeamScope</div><div class="section-sub">Tool information, requirements and support</div></div>
       <div class="ab">
         <div class="ab-hero">
-          <div><h1>Veeam<span>Scope</span><span class="ab-ver">Rev76</span></h1>
+          <div><h1>Veeam<span>Scope</span><span class="ab-ver">Rev77</span></h1>
           <p>Health check and reporting for Veeam Backup &amp; Replication. Reads your VBR server, shows a live dashboard, and exports PDF, PowerPoint and offline HTML reports.</p></div>
           <div class="ab-ro">
             <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
@@ -507,8 +507,8 @@ $HTML = @'
         </div>
         <div class="ab-info">
           <div><span class="ab-av">MH</span><div><span class="ab-lbl">Developed by</span><span class="ab-v">Moro Hekim</span></div></div>
-          <div><span class="ab-ic b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><div><span class="ab-lbl">Current version</span><span class="ab-v">Rev76</span></div></div>
-          <div><span class="ab-ic b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><span class="ab-lbl">Release date</span><span class="ab-v">20 December 2026</span></div></div>
+          <div><span class="ab-ic b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><div><span class="ab-lbl">Current version</span><span class="ab-v">Rev77</span></div></div>
+          <div><span class="ab-ic b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><span class="ab-lbl">Release date</span><span class="ab-v">22 December 2026</span></div></div>
           <div><span class="ab-li">in</span><div><span class="ab-lbl">LinkedIn</span><a class="ab-v" href="https://www.linkedin.com/in/moro-hekim-b8664117/" target="_blank" rel="noopener noreferrer">View profile &#8599;</a></div></div>
         </div>
         <div class="ab-g3">
@@ -531,7 +531,7 @@ $HTML = @'
               <div class="ab-ri"><span class="ab-lbl">PDF export</span><div class="ab-rv">Edge or Chrome</div><small>Otherwise the print dialog opens</small></div>
             </div></div>
           <div class="ab-card"><h3><span class="ab-ic b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4l7 8-7 8M13 20h7"/></svg></span>How to run</h3>
-            <ol><li>Open PowerShell and allow scripts for this window only: <code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force</code>. It changes nothing permanent and is forgotten when the window closes. It is needed because Windows blocks downloaded .ps1 files by default.</li><li>Run <code>.\VeeamScope_rev76.ps1</code>.</li><li>The dashboard opens at <code>http://localhost:8088</code>.</li><li>Enter server, port, user and password, then <b>Connect &amp; Pull Data</b>.</li></ol>
+            <ol><li>Open PowerShell and allow scripts for this window only: <code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force</code>. It changes nothing permanent and is forgotten when the window closes. It is needed because Windows blocks downloaded .ps1 files by default.</li><li>Run <code>.\VeeamScope_rev77.ps1</code>.</li><li>The dashboard opens at <code>http://localhost:8088</code>.</li><li>Enter server, port, user and password, then <b>Connect &amp; Pull Data</b>.</li></ol>
             <table class="ab-tbl"><tr><th>Parameter</th><th>What it does</th></tr>
               <tr><td><code>-ListenPort 8089</code></td><td>Use another local port if 8088 is busy.</td></tr>
               <tr><td><code>-ApiVersion 1.3-rev3</code></td><td>REST API revision to request (this is the default).</td></tr>
@@ -1038,7 +1038,7 @@ function r3Switch(replica) {
 }
 function r3EventRows() {
   const D = r3Data();
-  return [['Four-eyes authorization events', r3Text(D.authorizationEvents, r3Approvals)], ['Approval events', r3Text(D.approvalEvents, r3Approvals)],
+  return [...(r3Ok(D.authorizationEvents) && r3Total(D.authorizationEvents) > 0 ? [['Four-eyes authorization events (deprecated API)', r3Text(D.authorizationEvents, r3Approvals)]] : []), ['Approval events', r3Text(D.approvalEvents, r3Approvals)],
     ['Software appliance security events', r3Total(D.applianceEvents)], ['DataAI Command Platform events', r3Total(D.dataAiEvents)]];
 }
 function r3AnalyzerText() { return r3Text(r3Data().analyzerSchedule, y => r3OnOff(y.dailyScanEnabled) + (y.dailyScanEnabled && y.dailyScanLocalTime ? ` at ${y.dailyScanLocalTime}` : '')); }
@@ -1075,7 +1075,7 @@ function r3EventCards() {
     return { label, value: pending ? pending + ' pending' : x.total ? 'Nothing pending' : 'No requests', tone: pending ? 'warn' : 'good', detail: `${x.total} total \u00b7 ${ok} approved \u00b7 ${no} denied \u00b7 ${hint}` };
   };
   const count = (label, x, hint) => r3Ok(x) ? { label, value: x.total ? String(x.total) : 'None', tone: x.total ? 'warn' : 'good', detail: x.total ? hint : 'Nothing reported' } : { label, value: 'Not reported', detail: 'The API did not answer' };
-  return [approval('Four-eyes authorization', D.authorizationEvents, 'second admin must approve'), approval('Approval requests', D.approvalEvents, 'access and restore approvals'),
+  return [...(r3Ok(D.authorizationEvents) && r3Total(D.authorizationEvents) > 0 ? [approval('Four-eyes authorization (deprecated API)', D.authorizationEvents, 'second admin must approve')] : []), approval('Approval requests', D.approvalEvents, 'access and restore approvals'),
     count('Appliance security events', D.applianceEvents, 'review on the appliance'), count('DataAI Command Platform events', D.dataAiEvents, 'review in the platform')];
 }
 function r3SettingCards() {
@@ -3155,6 +3155,13 @@ function cdpPolicyList() {
   const extra = items(DATA.jobs).concat(items(DATA.jobTypeSupplement)).filter(x => isCdp(x) && !seen.has(x.id));
   return st.concat(extra);
 }
+function appRows() { const a = DATA.securityApplications; return Array.isArray(a) ? a : items(a); }
+function certInfo() { const c = r3Data().centralCertificate || DATA.centralCertificate; if (!c || !c.ok) return null; const d = Math.floor((new Date(c.notAfter).getTime() - Date.now()) / 86400000); return { c, days: d }; }
+function appTable() {
+  const e = escapeHtml, a = appRows(), ci = certInfo();
+  if (!Array.isArray(DATA.securityApplications)) return '';
+  return `<div class="tbl-wrap"><div class="tbl-title">API Applications (OAuth clients)</div>${a.length ? `<table><thead><tr><th>Name</th><th>Owner</th><th>Roles</th><th>Created</th><th>Secret expires</th></tr></thead><tbody>${a.map(x => { const ex = x.secretExpirationTime ? new Date(x.secretExpirationTime) : null, late = ex && ex < new Date(); return `<tr><td><strong>${e(x.name || '')}</strong><div style="font-size:11px;color:var(--text-dim)">${e(x.description || '')}</div></td><td>${e(x.owner || '\u2014')}</td><td>${e(Array.isArray(x.roles) ? x.roles.join(', ') : (x.roles || '\u2014'))}</td><td>${e(fmtDate(x.creationTime))}</td><td>${ex ? (late ? '<span style="color:var(--red)">Expired ' + e(fmtDate(ex)) + '</span>' : e(fmtDate(ex))) : '\u2014'}</td></tr>`; }).join('')}</tbody></table>` : '<div class="job-config-footnote">No API applications are registered.</div>'}</div>` + (ci ? `<div class="job-config-footnote">Central management certificate: ${e(ci.c.subject || '')}, valid until ${e(fmtDate(ci.c.notAfter))} (${ci.days >= 0 ? ci.days + ' day(s) left' : '<span style="color:var(--red)">expired</span>'}).</div>` : '');
+}
 function mailInfo() {
   const em = DATA.emailSettings && !DATA.emailSettings._error ? DATA.emailSettings : null, go = DATA.generalOptions && !DATA.generalOptions._error ? DATA.generalOptions : null;
   if (!em && !go) return null;
@@ -3379,6 +3386,7 @@ function renderConfigSecurity() {
       <div class="tbl-wrap"><div class="tbl-title">Global Security Settings</div><div style="padding:12px">${(()=>{const sec=DATA.securitySettings||{};const value=sec.mfaEnabled;return `<div class="kv-row"><span class="kv-key">MFA Enabled</span><span class="kv-val">${value===true?'<span style="color:var(--green)">Yes</span>':value===false?'<span style="color:var(--red)">No</span>':sec._error?'API error: '+escapeHtml(sec._error):'Not returned by API'}</span></div>`})()}${r3Has()?[['Roles', r3RoleText()],['Host authentication', r3HostAuthText()]].map(([k,v])=>kv(k,escapeHtml(v))).join(''):''}</div></div>
     </div>
     <div class="overview-grid">
+      ${appTable()}
       <div class="tbl-wrap"><div class="tbl-title">E-mail Notifications (daily report, job results, malware)</div><div style="padding:12px">${(()=>{const mi=mailInfo();if(!mi)return '<span style="color:var(--text-dim)">Not returned by API</span>';return mi.rows.map(r=>kv(r[0],escapeHtml(String(r[1])))).join('')+(mi.on&&!mi.jobsAny?'<div class="job-config-footnote" style="color:var(--orange)">E-mail is enabled globally, but no job result (success, warning or failure) triggers an e-mail. Only the daily report is sent.</div>':'')})()}${kv('Notifications enabled',gen.notificationEnabled??gen.notificationsEnabled)}</div></div>
       <div class="tbl-wrap"><div class="tbl-title">Event Forwarding</div><div style="padding:12px">${kv('Syslog configured',!!forward.syslogServer)}${kv('SNMP servers',Array.isArray(forward.SNMPServers)?forward.SNMPServers.length:'—')}${kv('Syslog event filters',Array.isArray(forward.syslogEventFiltering)?forward.syslogEventFiltering.length:'—')}${r3Has()?kv('Software appliance syslog',escapeHtml(r3SyslogText())):''}</div></div>
     </div>
@@ -3808,7 +3816,7 @@ function exportRawApiData() {
     };
     const payload = {
       exportType: 'VeeamScope Logs (VBR REST API data)',
-      version: 'Rev76',
+      version: 'Rev77',
       exportedAtUtc: new Date().toISOString(),
       server: reportServerName(),
       endpointCount: keys.length,
@@ -3834,7 +3842,7 @@ function exportRawApiData() {
     const safeServer = String(payload.server).replace(/[^a-z0-9_-]+/gi, '_') || 'VBR_Server';
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
     a.href = url;
-    a.download = `VeeamScope_${safeServer}_Logs_Rev76_${stamp}.txt`;
+    a.download = `VeeamScope_${safeServer}_Logs_Rev77_${stamp}.txt`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -3935,7 +3943,7 @@ function exportFullDashboard() {
     // Add offline/export metadata.
     const meta = clone.ownerDocument.createElement('meta');
     meta.name = 'veeamscope-export';
-    meta.content = 'VeeamScope Rev76 standalone dashboard snapshot';
+    meta.content = 'VeeamScope Rev77 standalone dashboard snapshot';
     clone.querySelector('head').appendChild(meta);
     const exportStyle = clone.ownerDocument.createElement('style');
     exportStyle.textContent = `
@@ -4405,6 +4413,8 @@ function buildHealthModel(details = {}) {
       chk(ok, 'Medium', 'Monitoring', 'Email notifications configured', ok ? `Email notifications are on (SMTP server set; failure${es.notifyOnWarning !== false ? ' and warning' : ''} alerts enabled)` : on !== true ? 'Global email notifications are turned off' : !smtp ? 'No SMTP server is configured' : !es.to ? 'No recipient address is configured' : 'Alerts on failure are turned off', 'Configure email notifications (Main menu → General Options → E-mail Settings) with failure and warning alerts, so failed jobs are noticed the same day.');
     }
   }
+  { const ci = certInfo(); if (ci) chk(ci.days > 30, 'Medium', 'Security', 'Central management certificate is valid', ci.days > 30 ? 'The certificate is valid for another ' + ci.days + ' days' : (ci.days >= 0 ? 'The certificate expires in ' + ci.days + ' day(s)' : 'The certificate has expired'), 'Renew the central management certificate before it expires.'); }
+  { const ap = appRows().filter(x => x.secretExpirationTime && new Date(x.secretExpirationTime) < new Date()); if (Array.isArray(DATA.securityApplications) && appRows().length) chk(!ap.length, 'Low', 'Security', 'API application secrets are not expired', ap.length ? ap.length + ' API application(s) have an expired secret: ' + ap.slice(0, 4).map(x => x.name).join(', ') : 'No API application secret has expired', 'Set a new secret or remove applications that are no longer used.'); }
   { const mi = mailInfo();
     if (mi && mi.on && mi.hasSmtp) chk(mi.jobsAny, 'Medium', 'Monitoring', 'Job result e-mails are sent', mi.jobsAny ? 'E-mail is sent for at least one job result type' : 'Global e-mail is on, but e-mail on success, warning and failure are all off, so nobody is told when a backup fails', 'Turn on e-mail for failure and warning in General Options, E-mail Settings.');
   }
@@ -4603,6 +4613,7 @@ function buildHealthModel(details = {}) {
       cs.blocks.push({ type: 'kv', title: 'CDP summary', rows: [['CDP replicas', cdpRep.length], ['CDP replica restore points', items(DATA.replicaPoints).filter(r => cdpRep.some(c => String(c.id || '').toLowerCase() === String(r.replicaId || '').toLowerCase())).length], ['VMware servers checked for the I/O filter', cdpFl.length + (cdpFl.some(x => x.error) ? ' (' + cdpFl.filter(x => x.error).length + ' call(s) failed)' : '')], ['Protection groups installing the CDP agent', cdpG], ['CDP plug-in version', 'Not returned by the VBR REST API (proxy component update state is shown instead)']] });
       sections.push(cs); } }
 
+  { const sec = sections.find(x => x.id === 'security'); if (sec && Array.isArray(DATA.securityApplications)) { const ci = certInfo(); if (appRows().length) sec.blocks.push({ type: 'table', title: 'API applications (OAuth clients)', columns: [{ h: 'Name', w: 3 }, { h: 'Owner', w: 2.4 }, { h: 'Roles', w: 3 }, { h: 'Secret expires', w: 2 }], rows: appRows().map(x => [x.name || '', x.owner || '\u2014', Array.isArray(x.roles) ? x.roles.join(', ') : '\u2014', x.secretExpirationTime ? fmtDate(x.secretExpirationTime) : '\u2014']) }); if (ci) sec.blocks.push({ type: 'kv', title: 'Central management certificate', rows: [['Subject', ci.c.subject || ''], ['Valid until', fmtDate(ci.c.notAfter) + ' (' + ci.days + ' day(s))']] }); } }
   { const mi = mailInfo(); if (mi) { const sec = sections.find(x => x.id === 'security'); if (sec) sec.blocks.push({ type: 'kv', title: 'E-mail notifications', rows: mi.rows }); } }
 
   const coverage = ['Source: Veeam Backup & Replication REST API' + (DATA._apiVersion ? ` (revision ${DATA._apiVersion})` : '') + '. Read-only; no agents, scripts or database queries.',
@@ -4612,7 +4623,7 @@ function buildHealthModel(details = {}) {
     sessNote];
 
   return {
-    meta: { server, version: si.buildVersion || si.buildNumber || '—', os: si.platform || si.osType || '—', generated: reportDateTime(new Date()), tool: 'VeeamScope Rev76', customer: String(details.customer || '').trim(), preparedBy: String(details.preparedBy || '').trim(), logo: details.logo || null, edition: reportText(lic.edition) },
+    meta: { server, version: si.buildVersion || si.buildNumber || '—', os: si.platform || si.osType || '—', generated: reportDateTime(new Date()), tool: 'VeeamScope Rev77', customer: String(details.customer || '').trim(), preparedBy: String(details.preparedBy || '').trim(), logo: details.logo || null, edition: reportText(lic.edition) },
     overall, healthScore, scoreTone, biggestRisk, sevCount: { High: sevCount('High'), Medium: sevCount('Medium'), Low: sevCount('Low') },
     kpis: [
       { label: 'Backup success rate', value: successRate === null ? '—' : successRate + '%', sub: `${sDone.toLocaleString('en-US')} completed sessions, 30 days`, tone: successRate === null ? undefined : successRate >= 95 ? 'good' : successRate >= 85 ? 'warn' : 'bad' },
@@ -5416,7 +5427,20 @@ function Get-VbrRev3Data {
     $d = @{}
     Write-Host '  [..] Fetching 13.2 security and settings data' -ForegroundColor DarkGray
 
+    # Deprecated in 1.3-rev3 (replaced by approval and software appliance events); kept only so older servers still report it.
     $d.authorizationEvents = Get-VbrCounts @a -Path '/api/v1/authorization/events'
+    # API applications (OAuth clients). Secrets are never returned; only name, owner, roles and secret expiry are kept.
+    $apList = Get-VbrList @a -Path '/api/v1/security/applications'
+    if ($apList.ok) { $d.securityApplications = @($apList.rows | ForEach-Object { [ordered]@{ id = $_.id; name = $_.name; description = $_.description; owner = $_.owner; roles = @($_.roles | ForEach-Object { $_.name }); creationTime = $_.creationTime; secretExpirationTime = $(if ($_.secretDetails) { $_.secretDetails.expirationTime } else { $null }) } }) } else { $d.securityApplications = @{ error = [string]$apList.error } }
+    # Central management certificate: only the public certificate is returned; keep subject and validity, not the PEM.
+    $cm = Invoke-VbrApi -BaseUrl $baseUrl -Token $token -Path '/api/v1/centralManagementCertificate'
+    if ($cm -and -not (Test-VbrError $cm) -and $cm.certificatePem) {
+        try {
+            $b64 = ([string]$cm.certificatePem) -replace '-----[A-Z ]+-----', '' -replace '\s', ''
+            $x = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2 (, [Convert]::FromBase64String($b64))
+            $d.centralCertificate = @{ ok = $true; subject = $x.Subject; issuer = $x.Issuer; notBefore = $x.NotBefore.ToString('o'); notAfter = $x.NotAfter.ToString('o') }
+        } catch { $d.centralCertificate = @{ ok = $false; error = 'Certificate could not be parsed' } }
+    } elseif ($cm) { $d.centralCertificate = @{ ok = $false; error = [string]$cm._error } }
     $d.approvalEvents      = Get-VbrCounts @a -Path '/api/v1/security/approvalEvents'
     $d.applianceEvents     = Get-VbrCounts @a -Path '/api/v1/security/softwareApplianceEvents'
     $d.dataAiEvents        = Get-VbrCounts @a -Path '/api/v1/dataCommandCenter/events'

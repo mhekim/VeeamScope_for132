@@ -84,7 +84,7 @@ access you need.
 
    ```powershell
    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
-   .\VeeamScope_rev76.ps1
+   .\VeeamScope_rev77.ps1
    ```
 
    The first line allows scripts to run in the current PowerShell window only. It changes nothing permanent and is forgotten when you close the window. It is needed because Windows blocks downloaded `.ps1` files by default.
@@ -125,6 +125,7 @@ export, the expected and actual result, and the log export. Do not include passw
 
 | Version | Target | Notes |
 |---|---|---|
+| Rev77 | VBR 13.2 / REST API `1.3-rev3` | API applications (OAuth clients) with roles and secret expiry; central management certificate validity; findings for expired certificates and secrets; the deprecated authorization-events API is shown only when it still returns data. |
 | Rev76 | VBR 13.2 / REST API `1.3-rev3` | Storage plug-in list (name, type, description); job-type safety net extended to the common backup, agent, cloud, Entra ID and storage job types, with rejected types recorded in the log. |
 | Rev75 | VBR 13.2 / REST API `1.3-rev3` | CDP shown only on the CDP page with a clean destination, source and target proxy columns and proxy component state; full VBR user list with role and MFA; e-mail notification panel; automatic retries counted once per run with a Retry column; new findings (job e-mails off, stale analyzer run, agents needing upgrade); execution-policy instructions. |
 | Rev74 | VBR 13.2 / REST API `1.3-rev3` | Source and target proxies for replication and CDP; resource-tag table; application plug-in jobs; CDP page with policies, proxies, replicas, restore points and intervals; malware detection view; table sorting fix. |
