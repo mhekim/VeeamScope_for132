@@ -141,3 +141,6 @@ important findings against the Veeam console and protect your credentials.
 ## Project
 
 Repository: https://github.com/mhekim/VeeamScope_for131
+
+## Feedback
+Free and open source. If you make a change or improvement, I'd love to hear about it: please open an issue or pull request.
